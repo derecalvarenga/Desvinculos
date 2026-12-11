@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A jornada · Desvínculos</title>
+  <meta name="description" content="O mapa da jornada do Desvínculos: os lugares por onde passei, as histórias de cada um e a distância percorrida.">
+  <meta name="theme-color" content="#e8dfca">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="jornada">
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <header id="topo" class="topo"></header>
+
+  <main id="conteudo">
+    <section class="pagina-topo">
+      <div class="wrap">
+        <span class="mono">01 · A jornada</span>
+        <h1>O caminho até aqui</h1>
+        <p class="lead">Cada pino é um lugar, uma história e, às vezes, um vídeo. A linha tracejada liga tudo pela ordem em que aconteceu.</p>
+        <p class="aviso" id="aviso-exemplo" hidden><strong>Lugares de exemplo.</strong> Apague-os em js/dados.js e registre os seus para o mapa e os quilômetros passarem a contar a sua viagem.</p>
+      </div>
+    </section>
+
+    <section class="secao" style="padding-top:0">
+      <div class="wrap">
+        <div class="stats-faixa" aria-label="A jornada em números">
+          <div class="stat"><span class="num" data-stat="km">0</span><span class="mono">km percorridos</span></div>
+          <div class="stat"><span class="num" data-stat="lugares">0</span><span class="mono">lugares</span></div>
+          <div class="stat"><span class="num" data-stat="paises">0</span><span class="mono">países</span></div>
+          <div class="stat"><span class="num" data-stat="terra">0%</span><span class="mono">de uma volta à Terra</span></div>
+        </div>
+
+        <div class="jornada-grade">
+          <div id="mapa" role="region" aria-label="Mapa interativo dos lugares visitados"></div>
+          <ol class="lista-lugares" id="lista-lugares" aria-label="Lista dos lugares"></ol>
+        </div>
+        <p class="mono" style="margin-top:1rem;color:var(--tinta-suave)">Distância calculada em linha reta entre os lugares, por ordem de data.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="rodape" class="rodape"></footer>
+
+  <script src="js/dados.js"></script>
+  <script src="js/main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/mapa.js"></script>
+</body>
+</html>
