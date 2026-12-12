@@ -38,7 +38,7 @@
   function popup(l) {
     var foto = l.foto ? '<img src="' + esc(l.foto) + '" alt="' + esc(l.nome) + '" loading="lazy">' : "";
     var video = l.video ? '<p><a href="' + esc(l.video) + '" target="_blank" rel="noopener">Ver o vídeo deste lugar →</a></p>' : "";
-    return '<div class="mono" style="color:#a8401f">' + esc(l.pais) + " · " + esc(fmt(l.data)) + (l.exemplo ? " · exemplo" : "") + "</div>" +
+    return '<div class="mono" style="color:#7F3C22">' + esc(l.pais) + " · " + esc(fmt(l.data)) + (l.exemplo ? " · exemplo" : "") + "</div>" +
       "<h3>" + esc(l.nome) + (l.titulo ? ": " + esc(l.titulo) : "") + "</h3>" + foto + "<p>" + esc(l.historia) + "</p>" + video;
   }
 
@@ -48,7 +48,7 @@
   });
 
   if (lugares.length > 1) {
-    L.polyline(lugares.map(function (l) { return [l.lat, l.lng]; }), { color: "#a8401f", weight: 2.5, dashArray: "8 10" }).addTo(mapa);
+    L.polyline(lugares.map(function (l) { return [l.lat, l.lng]; }), { color: "#B65E3C", weight: 2.5, dashArray: "8 10" }).addTo(mapa);
   }
   if (lugares.length) {
     mapa.fitBounds(L.latLngBounds(lugares.map(function (l) { return [l.lat, l.lng]; })), { padding: [50, 50], maxZoom: 6 });
