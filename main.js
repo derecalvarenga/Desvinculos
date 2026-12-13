@@ -125,7 +125,7 @@
       '<p class="news-msg" id="news-msg" role="status"></p></div>' +
       "<div><h3>No site</h3><ul>" + navLinks + "</ul></div>" +
       "<div><h3>Nas redes</h3><ul>" +
-      rede("YouTube", r.youtube) + rede("Instagram", r.instagram) + rede("TikTok", r.tiktok) + rede("Facebook", r.facebook) +
+      rede("YouTube", r.youtube) + rede("Instagram", r.instagram) + rede("TikTok", r.tiktok) + rede("Facebook", r.facebook) + rede("X", r.x) +
       "</ul></div>" +
       "</div>" +
       '<div class="mrz" aria-hidden="true">P&lt;DESVINCULOS&lt;&lt;ALVARENGA&lt;DEREC&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>' +

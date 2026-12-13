@@ -12,10 +12,11 @@ window.DESVINCULOS = {
 
   /* ---------- Redes (deixe "" onde ainda não existir) ---------- */
   redes: {
-    youtube: "",
-    instagram: "",
-    tiktok: "",
-    facebook: ""
+    youtube: "https://www.youtube.com/@desvinculos",
+    instagram: "https://www.instagram.com/desvinculos",
+    tiktok: "https://www.tiktok.com/@desvinculos",
+    facebook: "https://www.facebook.com/share/1J5zCRZhsS/",
+    x: "https://x.com/DerecAlvarenga"
   },
 
   /* ---------- Newsletter ----------
