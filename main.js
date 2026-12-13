@@ -117,7 +117,7 @@
       "<p>Uma carta de vez em quando, sem pressa e sem spam, com o que não cabe nas redes.</p>" +
       '<form class="news" id="form-news" method="post" novalidate>' +
       '<label class="pular" for="email-news">E-mail</label>' +
-      '<input type="email" id="email-news" name="EMAIL" placeholder="o seu e-mail" autocomplete="email" required>' +
+      '<input type="email" id="email-news" name="EMAIL" placeholder="seu e-mail" autocomplete="email" required>' +
       '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
       '<input type="hidden" name="locale" value="pt">' +
       '<button class="botao" type="submit">Quero receber</button>' +
