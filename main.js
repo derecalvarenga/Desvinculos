@@ -117,7 +117,9 @@
       "<p>Uma carta de vez em quando, sem pressa e sem spam, com o que não cabe nas redes.</p>" +
       '<form class="news" id="form-news" method="post" novalidate>' +
       '<label class="pular" for="email-news">E-mail</label>' +
-      '<input type="email" id="email-news" name="email" placeholder="o seu e-mail" autocomplete="email" required>' +
+      '<input type="email" id="email-news" name="EMAIL" placeholder="o seu e-mail" autocomplete="email" required>' +
+      '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
+      '<input type="hidden" name="locale" value="pt">' +
       '<button class="botao" type="submit">Quero receber</button>' +
       "</form>" +
       '<p class="news-msg" id="news-msg" role="status"></p></div>' +
@@ -135,7 +137,7 @@
     var action = (D.newsletter && D.newsletter.action) || "";
     if (action) form.setAttribute("action", action);
     form.addEventListener("submit", function (e) {
-      var email = form.elements.email.value.trim();
+      var email = form.elements.EMAIL.value.trim();
       if (!/^\S+@\S+\.\S+$/.test(email)) { e.preventDefault(); msg.textContent = "Confira o e-mail, parece faltar alguma coisa."; return; }
       if (!action) { e.preventDefault(); msg.textContent = "A newsletter ainda não está aberta. Volte em breve."; }
     });

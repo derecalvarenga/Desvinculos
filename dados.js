@@ -22,7 +22,7 @@ window.DESVINCULOS = {
      Cole aqui o endereço do formulário do serviço que escolher
      (Buttondown, MailerLite, Formspree...). Explicação no README. */
   newsletter: {
-    action: ""
+    action: "https://58106fad.sibforms.com/serve/MUIFALBKd4FaMqou9C4-7NA5ThFQYtzT7-lal6bPeZSePx_6LdkjY8LKeivrw2vuNoZiAJAnLWxhTUiAPFMvuJ3Dr94IPN0f-_Pw1vbqxSwxvABDMfXmGyW_QfalER0Sovmsf27ppX7nzbqTs5VTQj6QrkqQQf4Fmmh-9dTxFic3K0S5d14EU7fDry0Z8ByYSNH5wBLwyUAVUl-eZA=="
   },
 
   /* ---------- A jornada: lugares no mapa ----------
