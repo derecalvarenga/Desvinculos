@@ -113,14 +113,14 @@
     el.innerHTML =
       '<div class="wrap">' +
       '<div class="rodape-grade">' +
-      '<div id="newsletter"><h2>Acompanhe de perto</h2>' +
-      "<p>Uma carta de vez em quando, sem pressa e sem spam, com o que não cabe nas redes.</p>" +
+      '<div id="newsletter"><h2>Quer receber uma carta?</h2>' +
+      "<p>De vez em quando eu escrevo sobre lugares e coisas que talvez não apareçam nas redes.</p>" +
       '<form class="news" id="form-news" method="post" novalidate>' +
       '<label class="pular" for="email-news">E-mail</label>' +
-      '<input type="email" id="email-news" name="EMAIL" placeholder="o seu e-mail" autocomplete="email" required>' +
+      '<input type="email" id="email-news" name="EMAIL" placeholder="seu e-mail" autocomplete="email" required>' +
       '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
       '<input type="hidden" name="locale" value="pt">' +
-      '<button class="botao" type="submit">Quero receber</button>' +
+      '<button class="botao" type="submit">Pode mandar</button>' +
       "</form>" +
       '<p class="news-msg" id="news-msg" role="status"></p></div>' +
       "<div><h3>No site</h3><ul>" + navLinks + "</ul></div>" +
@@ -138,7 +138,7 @@
     if (action) form.setAttribute("action", action);
     form.addEventListener("submit", function (e) {
       var email = form.elements.EMAIL.value.trim();
-      if (!/^\S+@\S+\.\S+$/.test(email)) { e.preventDefault(); msg.textContent = "Confira o e-mail, parece faltar alguma coisa."; return; }
+      if (!/^\S+@\S+\.\S+$/.test(email)) { e.preventDefault(); msg.textContent = "Confere o e-mail, parece que faltou algo."; return; }
       if (!action) { e.preventDefault(); msg.textContent = "A newsletter ainda não está aberta. Volte em breve."; }
     });
   }
@@ -155,7 +155,7 @@
 
     function desenhar() {
       var vistos = itens.filter(function (i) { return !ativo || (i.tags || []).indexOf(ativo) >= 0; });
-      if (!vistos.length) { lista.innerHTML = "<p>Ainda não há entradas por aqui.</p>"; return; }
+      if (!vistos.length) { lista.innerHTML = "<p>Ainda não escrevi nada aqui.</p>"; return; }
       lista.innerHTML = vistos.map(function (i) {
         var corpo = (i.texto || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
         var etiquetas = (i.tags || []).map(function (t) { return '<span class="etiqueta">' + esc(t) + "</span>"; }).join(" ");

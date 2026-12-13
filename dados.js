@@ -34,40 +34,15 @@ window.DESVINCULOS = {
      video: link do vídeo no YouTube (opcional) */
   lugares: [
     {
-      nome: "Primeira parada",
+      nome: "Porto",
       pais: "Portugal",
       lat: 41.1579,
       lng: -8.6291,
-      data: "2026-01",
-      titulo: "Aqui vai o título da história deste lugar",
-      historia: "Escreva aqui o que aconteceu neste lugar: quem conheceu, o que sentiu, o que correu mal. Pode ser curto.",
+      data: "2026-12",
+      titulo: "Ponto de partida",
+      historia: "Moro aqui desde fevereiro de 2022. É daqui que o Desvínculos começa.",
       foto: "",
-      video: "",
-      exemplo: true
-    },
-    {
-      nome: "Segunda parada",
-      pais: "Espanha",
-      lat: 37.3891,
-      lng: -5.9845,
-      data: "2026-03",
-      titulo: "Outro lugar, outra história",
-      historia: "Cada pino do mapa abre uma janela como esta, com texto, foto e, se quiser, o link do vídeo.",
-      foto: "",
-      video: "",
-      exemplo: true
-    },
-    {
-      nome: "Terceira parada",
-      pais: "Marrocos",
-      lat: 31.6295,
-      lng: -7.9811,
-      data: "2026-05",
-      titulo: "O mapa vai crescendo com a viagem",
-      historia: "A linha tracejada liga os lugares por ordem de data e o contador soma a distância sozinho.",
-      foto: "",
-      video: "",
-      exemplo: true
+      video: ""
     }
   ],
 
@@ -75,25 +50,14 @@ window.DESVINCULOS = {
      texto: lista de parágrafos. tags: use as que quiser (viram filtros). */
   diario: [
     {
-      data: "2026-12-11",
-      titulo: "Primeira entrada (exemplo)",
-      resumo: "Um resumo curto, que aparece antes de abrir o texto.",
+      data: "2026-12-13",
+      titulo: "A partir de agora, anoto",
+      resumo: "Já passei por lugares e quase não anotei nada.",
       texto: [
-        "Este é um espaço para textos pessoais: experiências, reflexões, aprendizados. Sem personagem e sem a obrigação de ter respostas.",
-        "Para publicar a sua primeira entrada, edite este bloco no ficheiro dados.js e troque o texto pelo seu."
+        "Já passei por alguns lugares e não anotei quase nada. Não vou inventar o que não lembro nem colocar em ordem o que ficou bagunçado.",
+        "Começo de onde estou: no Porto. Ainda quero descobrir se dá pra ganhar a vida de qualquer lugar."
       ],
-      tags: ["começo"],
-      exemplo: true
-    },
-    {
-      data: "2026-12-12",
-      titulo: "Sobre saudade e dúvida (exemplo)",
-      resumo: "O diário também é lugar para o que não deu certo.",
-      texto: [
-        "Mostre as dificuldades, as saudades, os erros e as contradições, ao lado dos momentos que fazem a vida valer a pena."
-      ],
-      tags: ["saudade", "reflexão"],
-      exemplo: true
+      tags: ["começo"]
     }
   ],
 
@@ -103,41 +67,10 @@ window.DESVINCULOS = {
      audio -> src: "ficheiro.mp3", legenda
      frase e nota -> texto */
   desvios: [
-    {
-      tipo: "frase",
-      texto: "Uma vida sem fronteiras, não apenas no mapa, mas também dentro de si.",
-      data: "2026-12"
-    },
-    {
-      tipo: "nota",
-      texto: "Pequena descoberta do dia: escreva aqui o que viu, ouviu ou pensou, mesmo que pareça pouco.",
-      data: "2026-12",
-      exemplo: true
-    },
-    {
-      tipo: "foto",
-      src: "",
-      legenda: "Uma fotografia real, sem filtro de influenciador.",
-      data: "2026-12",
-      exemplo: true
-    },
-    {
-      tipo: "frase",
-      texto: "Sem personagens, sem fórmulas prontas, sem a obrigação de parecer alguém que tem todas as respostas.",
-      data: "2026-12"
-    },
-    {
-      tipo: "audio",
-      src: "",
-      legenda: "Um áudio gravado na rua, no comboio, no meio do caminho.",
-      data: "2026-12",
-      exemplo: true
-    },
-    {
-      tipo: "nota",
-      texto: "Os desvios são o contrário de um feed: sem ordem, sem pressa, sem obrigação de ser bonito.",
-      data: "2026-12",
-      exemplo: true
-    }
+    { tipo: "foto", src: "roma-eu.jpg", legenda: "Eu em Roma, de mochila.", data: "2024-05" },
+    { tipo: "frase", texto: "Tô mais pra maluco do que pra corajoso." },
+    { tipo: "nota", texto: "Essa semana começo aula particular de inglês. Italiano eu já estudo faz um tempo, por paixão.", data: "2026-12" },
+    { tipo: "foto", src: "roma.jpg", legenda: "O Coliseu.", data: "2024-05" },
+    { tipo: "frase", texto: "Se eu penso demais, desisto. Então só vou." }
   ]
 };
