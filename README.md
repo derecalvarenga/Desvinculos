@@ -27,6 +27,7 @@ style.css         identidade visual (cores no topo do arquivo)
 dados.js          TODO o conteúdo
 main.js           topo, rodapé, contadores, diário, desvios
 mapa.js           mapa
+loja.*            página de venda isolada (desvinculos.com/loja), sem menu; o produto fica em dados.js
 404.html          página que aparece quando o link não existe
 leaflet.*         biblioteca do mapa (não editar)
 *.woff2           fontes do site (não editar)

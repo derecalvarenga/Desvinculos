@@ -1,0 +1,30 @@
+/* Página de venda: isolada do resto do site */
+.loja { min-height: 100vh; display: flex; flex-direction: column; }
+.loja-topo { background: var(--verde); border-bottom: 3px solid var(--ocre); padding: 1rem 1.25rem; text-align: center; }
+.loja-topo .marca { margin: 0; line-height: 1.2; }
+.loja-corpo { width: 100%; max-width: 1040px; margin: 0 auto; padding: clamp(2.2rem, 6vw, 4.5rem) 1.25rem 5rem; }
+.loja h1 { font-size: clamp(2.5rem, 6.5vw, 4.6rem); font-weight: 900; line-height: 0.98; letter-spacing: -0.035em; margin-bottom: 1.2rem; }
+.loja h2 { font-size: 1.7rem; margin: 2.6rem 0 0.8rem; }
+
+.loja-vazia { max-width: 620px; margin: auto; }
+.loja-vazia p { font-size: 1.25rem; }
+.loja-vazia .news input[type="email"] { border-color: var(--verde); color: var(--tinta); background: var(--papel-3); }
+.loja-vazia .news input::placeholder { color: var(--tinta-suave); }
+.loja-vazia .news-msg { color: var(--ferrugem-escuro); font-size: 1rem; }
+
+.oferta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.8rem, 5vw, 4rem); align-items: center; }
+.oferta.sem-foto { grid-template-columns: minmax(0, 720px); }
+.oferta img { width: 100%; height: auto; background: var(--papel-3); padding: 0.8rem 0.8rem 2.6rem; box-shadow: var(--sombra); transform: rotate(-1.4deg); }
+.oferta-frase { font-size: 1.4rem; font-style: italic; font-weight: 300; line-height: 1.35; }
+.compra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.5rem; margin-top: 1.6rem; }
+.compra .preco { font-size: 2.4rem; font-weight: 900; line-height: 1; color: var(--verde); }
+.compra .botao { font-size: 1rem; padding: 1.1rem 2rem; }
+.loja-texto { max-width: 680px; margin-top: 3rem; }
+.loja-texto li { margin-bottom: 0.4rem; }
+.loja-texto dt { font-weight: 800; }
+.loja-texto dd { margin: 0 0 1.2rem; }
+
+@media (max-width: 780px) {
+  .oferta { grid-template-columns: 1fr; }
+  .compra .botao { flex: 1 1 100%; text-align: center; }
+}

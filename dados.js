@@ -26,6 +26,23 @@ window.DESVINCULOS = {
     action: "https://58106fad.sibforms.com/serve/MUIFALBKd4FaMqou9C4-7NA5ThFQYtzT7-lal6bPeZSePx_6LdkjY8LKeivrw2vuNoZiAJAnLWxhTUiAPFMvuJ3Dr94IPN0f-_Pw1vbqxSwxvABDMfXmGyW_QfalER0Sovmsf27ppX7nzbqTs5VTQj6QrkqQQf4Fmmh-9dTxFic3K0S5d14EU7fDry0Z8ByYSNH5wBLwyUAVUl-eZA=="
   },
 
+  /* ---------- Loja: desvinculos.com/loja ----------
+     Página separada: não tem menu nem link para o resto do site.
+     Enquanto for null, ela avisa que ainda não há nada à venda.
+     Quando houver produto, troque null por um bloco assim:
+     {
+       nome: "Nome do produto",
+       frase: "Uma frase dizendo para quem é e o que resolve.",
+       foto: "produto.jpg",
+       preco: "19 €",
+       texto: ["Um parágrafo.", "Outro parágrafo."],
+       inclui: ["Primeira coisa", "Segunda coisa"],
+       perguntas: [["Como eu recebo?", "Por e-mail, logo depois de pagar."]],
+       botao: "Comprar",
+       link: "https://endereco-da-plataforma-de-pagamento"
+     } */
+  produto: null,
+
   /* ---------- A jornada: lugares no mapa ----------
      data: "AAAA-MM-DD" ou "AAAA-MM". A rota e os quilômetros seguem
      esta ordem cronológica. lat/lng: clique com o botão direito num
