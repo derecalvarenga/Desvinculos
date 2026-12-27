@@ -32,6 +32,7 @@ loja.*            página de venda isolada (desvinculos.com/loja), sem menu; o p
 404.html          página que aparece quando o link não existe
 leaflet.*         biblioteca do mapa (não editar)
 *.woff2           fontes do site (não editar)
+favicon.svg       ícone da aba (icone-48 e icone-180 são cópias dele em PNG)
 compartilhar.jpg  imagem que aparece ao compartilhar o link
 CNAME             endereço do site (não apagar)
 ```
