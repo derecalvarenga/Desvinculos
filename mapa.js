@@ -24,7 +24,7 @@
   }
 
   if (typeof L === "undefined") {
-    el.innerHTML = '<p class="mapa-aviso mono">O mapa não carregou. Confira a ligação à internet e atualize a página.</p>';
+    el.innerHTML = '<p class="mapa-aviso mono">O mapa não carregou. Confira a conexão com a internet e atualize a página.</p>';
     return;
   }
 

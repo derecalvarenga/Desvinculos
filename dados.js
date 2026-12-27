@@ -2,10 +2,10 @@
    DESVÍNCULOS — o conteúdo vive aqui.
    Para acrescentar um lugar, uma entrada do diário ou um desvio,
    copie um bloco existente, cole logo abaixo e mude os textos.
-   Não é preciso mexer em mais nenhum ficheiro.
+   Não é preciso mexer em mais nenhum arquivo.
 
    Tudo o que tiver  exemplo: true  é só ilustração.
-   Apague esses blocos quando começar a pôr o seu conteúdo real.
+   Apague esses blocos quando começar a colocar o seu conteúdo real.
    ========================================================== */
 
 window.DESVINCULOS = {
@@ -27,10 +27,10 @@ window.DESVINCULOS = {
   },
 
   /* ---------- A jornada: lugares no mapa ----------
-     data: "AAAA-MM-DD" ou "AAAA-MM". A rota e os quilómetros seguem
+     data: "AAAA-MM-DD" ou "AAAA-MM". A rota e os quilômetros seguem
      esta ordem cronológica. lat/lng: clique com o botão direito num
      ponto do Google Maps e copie os dois números.
-     foto: caminho de uma imagem enviada para o GitHub junto dos outros ficheiros (ex.: "porto.jpg")
+     foto: caminho de uma imagem enviada para o GitHub junto dos outros arquivos (ex.: "porto.jpg")
      video: link do vídeo no YouTube (opcional) */
   lugares: [
     {
@@ -63,8 +63,8 @@ window.DESVINCULOS = {
 
   /* ---------- Desvios ----------
      tipo: "frase" | "nota" | "foto" | "audio"
-     foto  -> src: "ficheiro.jpg", legenda
-     audio -> src: "ficheiro.mp3", legenda
+     foto  -> src: "arquivo.jpg", legenda
+     audio -> src: "arquivo.mp3", legenda
      frase e nota -> texto */
   desvios: [
     { tipo: "foto", src: "roma-eu.jpg", legenda: "Eu em Roma, de mochila.", data: "2024-05" },

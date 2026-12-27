@@ -68,6 +68,10 @@
       else if (k === "lugares") animarNumero(el, s.lugares, inteiro);
       else if (k === "paises") animarNumero(el, s.paises, inteiro);
       else if (k === "terra") animarNumero(el, s.terra, decimal);
+      /* singular quando só há um: "1 lugar", "1 país" */
+      var rotulo = el.nextElementSibling;
+      if (rotulo && k === "lugares") rotulo.textContent = s.lugares === 1 ? "lugar" : "lugares";
+      if (rotulo && k === "paises") rotulo.textContent = s.paises === 1 ? "país" : "países";
     });
   }
 
@@ -218,7 +222,8 @@
     }
 
     if (filtros) {
-      var tipos = [""].concat(Object.keys(NOMES));
+      /* só mostra o filtro de um tipo que já tenha conteúdo */
+      var tipos = [""].concat(Object.keys(NOMES).filter(function (t) { return itens.some(function (d) { return d.tipo === t; }); }));
       filtros.innerHTML = tipos.map(function (t) {
         return '<button type="button" class="filtro" data-tipo="' + t + '" aria-pressed="' + (t === "" ? "true" : "false") + '">' + (t === "" ? "Tudo" : NOMES[t]) + "</button>";
       }).join("");
