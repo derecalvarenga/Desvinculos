@@ -18,9 +18,8 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fraunces-italico.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <style>.passaporte .retrato{width:100%;height:auto;margin:0 0 1rem;border:1px solid var(--linha)}</style>
 </head>
@@ -31,7 +30,7 @@
   <main id="conteudo">
     <section class="pagina-topo">
       <div class="wrap">
-        <span class="mono">04 · Quem sou</span>
+        <p class="secao-nome">Quem sou</p>
         <h1>Derec Alvarenga</h1>
         <p class="lead">Eu não sou o que me aconteceu. Eu sou quem eu sou.</p>
       </div>
@@ -41,7 +40,7 @@
       <div class="wrap quem">
         <aside class="passaporte" aria-label="Ficha pessoal">
           <div class="cabeca mono"><span>Desvínculos</span><span>Nº 001</span></div>
-          <img class="retrato" src="derec.jpg" width="900" height="900" alt="Derec Alvarenga olhando para cima, com árvores e céu ao fundo">
+          <picture><source type="image/webp" srcset="derec-700.webp"><img class="retrato" src="derec.jpg" width="900" height="900" alt="Derec Alvarenga olhando para cima, com árvores e céu ao fundo"></picture>
           <dl>
             <div><dt>Nome</dt><dd>Derec Alvarenga</dd></div>
             <div><dt>Ofício</dt><dd>Desajustado</dd></div>

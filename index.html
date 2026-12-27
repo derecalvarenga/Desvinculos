@@ -18,12 +18,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fraunces-italico.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <style>a.rede{display:block;color:inherit;text-decoration:none}a.rede:hover{transform:translateY(-3px)}</style>
-<style>.retrato-inicio{margin:0;background:var(--papel-3);padding:14px 14px 10px;border:1px solid var(--linha);box-shadow:var(--sombra);transform:rotate(1.5deg)}.retrato-inicio img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.retrato-inicio figcaption{padding-top:10px}.hero .wrap{grid-template-columns:1fr 1fr}@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}</style>
 </head>
 <body data-pagina="inicio">
   <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -31,72 +28,71 @@
 
   <main id="conteudo">
     <section class="hero">
-      <svg class="hero-caminho" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-20 520 C 160 420, 260 560, 420 470 S 700 250, 840 330 S 1060 120, 1230 60"/>
-      </svg>
-      <div class="wrap">
-        <div>
-          <span class="mono">Um desajustado solto no mundo</span>
-          <h1><span class="des">Des</span>vínculos</h1>
-          <p class="frase">Uma vida sem fronteiras, não apenas no mapa, mas também dentro de si.</p>
-          <div class="botoes">
-            <a class="botao" href="jornada.html">Ver a jornada</a>
-            <a class="botao vazio" href="#newsletter">Receber a newsletter</a>
-          </div>
+      <div class="hero-texto">
+        <p class="hero-lema">Um desajustado solto no mundo</p>
+        <h1><span class="des">Des</span>vínculos</h1>
+        <p class="frase">Uma vida sem fronteiras, não apenas no mapa, mas também dentro de si.</p>
+        <div class="botoes">
+          <a class="botao" href="jornada.html">Ver a jornada</a>
+          <a class="botao vazio" href="#newsletter">Receber a newsletter</a>
         </div>
-        <figure class="retrato-inicio">
-          <img src="roma-coliseu.jpg" width="1600" height="1072" fetchpriority="high" alt="O Coliseu dourado no fim da tarde, com uma placa de seta em primeiro plano">
-          <figcaption class="mono">Roma, maio de 2024</figcaption>
-        </figure>
       </div>
+      <figure class="hero-foto">
+        <picture>
+          <source type="image/webp" srcset="roma-coliseu-800.webp 800w, roma-coliseu-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 56vw">
+          <img src="roma-coliseu.jpg" width="1600" height="1072" fetchpriority="high" alt="O Coliseu dourado no fim da tarde, com uma placa de seta em primeiro plano">
+        </picture>
+        <figcaption>Roma, maio de 2024</figcaption>
+      </figure>
     </section>
 
-    <section class="contadores" aria-label="A jornada em números">
-      <div class="wrap">
-        <div class="contador"><span class="num" data-stat="km">0</span><span class="rotulo mono">km percorridos</span></div>
-        <div class="contador"><span class="num" data-stat="lugares">0</span><span class="rotulo mono">lugares</span></div>
-        <div class="contador"><span class="num" data-stat="paises">0</span><span class="rotulo mono">países</span></div>
-        <div class="contador"><span class="num" data-stat="terra">0%</span><span class="rotulo mono">de uma volta à Terra</span></div>
-      </div>
-    </section>
+    <section class="faixa" id="faixa-lugar" aria-label="Lugar mais recente no mapa"></section>
 
     <section class="secao">
-      <div class="wrap manifesto">
-        <p class="destaque">Oi, eu sou o Derec. <strong>Brasileiro, morando em Portugal, com vontade de continuar mudando.</strong></p>
-        <div class="texto">
+      <div class="wrap apresenta">
+        <a class="apresenta-foto" href="quem-sou.html" aria-label="Conhecer o Derec">
+          <picture>
+            <source type="image/webp" srcset="derec-700.webp">
+            <img src="derec.jpg" width="900" height="900" loading="lazy" alt="Derec Alvarenga olhando para cima, com árvores e céu ao fundo">
+          </picture>
+        </a>
+        <div>
+          <h2>Oi, eu sou o Derec.</h2>
+          <p class="apresenta-lead">Brasileiro, morando em Portugal, com vontade de continuar mudando.</p>
           <p>Aqui eu registro o que vai acontecendo: lugares, mudanças, fotos, coisas que deram errado e outras que só achei interessantes.</p>
           <p>Não sou um milionário viajando pelo mundo. Trabalho, pago conta e faço planos, alguns maiores do que o bolso permite.</p>
           <p>Não sei exatamente onde isso vai dar, mas quero descobrir.</p>
+          <p><a class="segue" href="quem-sou.html">Saber mais sobre mim</a></p>
         </div>
       </div>
     </section>
 
-    <section class="secao escura">
-      <div class="wrap">
-        <div class="secao-topo">
-          <span class="mono">Dentro do passaporte</span>
-          <h2>Por onde começar</h2>
-        </div>
-        <div class="vistos">
-          <a class="visto" href="jornada.html"><span class="n">01</span><h3>A jornada</h3><p>Os lugares, no mapa. Começa no Porto.</p><span class="ir">Abrir o mapa →</span></a>
-          <a class="visto" href="diario.html"><span class="n">02</span><h3>Diário</h3><p>Acontecimentos e pensamentos, curtos ou longos.</p><span class="ir">Ler o diário →</span></a>
-          <a class="visto" href="desvios.html"><span class="n">03</span><h3>Desvios</h3><p>Fotos, frases e anotações soltas.</p><span class="ir">Sair da rota →</span></a>
-          <a class="visto" href="quem-sou.html"><span class="n">04</span><h3>Quem sou</h3><p>O Derec por trás do site. Sem currículo.</p><span class="ir">Conhecer →</span></a>
-        </div>
+    <section class="secao escura" id="inicio-diario" hidden>
+      <div class="wrap diario-inicio">
+        <h2>Do diário</h2>
+        <div id="ultima-entrada"></div>
       </div>
     </section>
 
-    <section class="secao">
+    <section class="secao" id="inicio-desvios" hidden>
       <div class="wrap">
-        <div class="secao-topo">
-          <span class="mono">Onde acompanhar</span>
-          <h2>Onde me achar</h2>
+        <div class="titulo-linha">
+          <h2>Dos desvios</h2>
+          <a class="segue" href="desvios.html">Ver todos os desvios</a>
         </div>
-        <div class="redes">
-          <a class="rede principal" href="https://www.youtube.com/@desvinculos" target="_blank" rel="noopener"><h3>YouTube</h3><p>Os vídeos mais longos.</p></a>
-          <a class="rede" href="https://www.instagram.com/desvinculos" target="_blank" rel="noopener"><h3>Instagram</h3><p>Fotos e coisas do dia.</p></a>
-        </div>
-        <p style="margin:1.4rem 0 0">Também no <a href="https://www.tiktok.com/@desvinculos" target="_blank" rel="noopener">TikTok</a> e no <a href="https://www.facebook.com/share/1J5zCRZhsS/" target="_blank" rel="noopener">Facebook</a>.</p>
+        <div class="tira" id="ultimos-desvios"></div>
+      </div>
+    </section>
+
+    <section class="secao secao-redes">
+      <div class="wrap">
+        <h2>Onde me achar</h2>
+        <ul class="redes">
+          <li><a href="https://www.youtube.com/@desvinculos" target="_blank" rel="noopener"><strong>YouTube</strong><span>Os vídeos mais longos.</span></a></li>
+          <li><a href="https://www.instagram.com/desvinculos" target="_blank" rel="noopener"><strong>Instagram</strong><span>Fotos e coisas do dia.</span></a></li>
+          <li><a href="https://www.tiktok.com/@desvinculos" target="_blank" rel="noopener"><strong>TikTok</strong><span>Vídeos curtos.</span></a></li>
+          <li><a href="https://www.facebook.com/share/1J5zCRZhsS/" target="_blank" rel="noopener"><strong>Facebook</strong><span>O que sai nos outros lugares.</span></a></li>
+        </ul>
       </div>
     </section>
   </main>

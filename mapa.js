@@ -13,14 +13,13 @@
   var aviso = document.getElementById("aviso-exemplo");
   if (aviso && lugares.length && lugares.every(function (l) { return l.exemplo; })) aviso.hidden = false;
 
-  /* lista ao lado do mapa (funciona mesmo sem o mapa carregar) */
+  /* página de carimbos (funciona mesmo sem o mapa carregar) */
   if (lista) {
-    lista.innerHTML = lugares.length
-      ? lugares.map(function (l, i) {
-          return '<li><button type="button" data-i="' + i + '"><span class="num">' + (i + 1) + "</span><span><strong>" +
-            esc(l.nome) + "</strong><small>" + esc(l.pais) + " · " + esc(fmt(l.data)) + "</small></span></button></li>";
-        }).join("")
-      : "<li><p style='padding:1rem'>Ainda não há lugares registrados.</p></li>";
+    var vagas = Math.max(0, (lugares.length < 4 ? 4 : Math.ceil((lugares.length + 1) / 4) * 4) - lugares.length);
+    lista.innerHTML = lugares.map(function (l, i) {
+      return '<li><button type="button" data-i="' + i + '" aria-label="Ver ' + esc(l.nome) + ' no mapa">' + window.dvCarimbo(l, i) +
+        "<strong>" + esc(l.nome) + "</strong><span>" + esc(fmt(l.data)) + "</span></button></li>";
+    }).join("") + new Array(vagas + 1).join('<li class="vaga-carimbo" aria-hidden="true"></li>');
   }
 
   if (typeof L === "undefined") {
@@ -38,7 +37,7 @@
   function popup(l) {
     var foto = l.foto ? '<img src="' + esc(l.foto) + '" alt="' + esc(l.nome) + '" loading="lazy">' : "";
     var video = l.video ? '<p><a href="' + esc(l.video) + '" target="_blank" rel="noopener">Ver o vídeo deste lugar →</a></p>' : "";
-    return '<div class="mono" style="color:#7F3C22">' + esc(l.pais) + " · " + esc(fmt(l.data)) + (l.exemplo ? " · exemplo" : "") + "</div>" +
+    return '<div class="popup-data">' + esc(l.pais) + " · " + esc(fmt(l.data)) + (l.exemplo ? " · exemplo" : "") + "</div>" +
       "<h3>" + esc(l.nome) + (l.titulo ? ": " + esc(l.titulo) : "") + "</h3>" + foto + "<p>" + esc(l.historia) + "</p>" + video;
   }
 
@@ -53,6 +52,8 @@
   if (lugares.length) {
     mapa.fitBounds(L.latLngBounds(lugares.map(function (l) { return [l.lat, l.lng]; })), { padding: [50, 50], maxZoom: 6 });
   }
+
+  if (marcadores.length === 1) marcadores[0].openPopup();
 
   if (lista) {
     lista.addEventListener("click", function (e) {

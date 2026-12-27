@@ -18,9 +18,8 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fraunces-italico.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -31,7 +30,7 @@
   <main id="conteudo">
     <section class="pagina-topo">
       <div class="wrap">
-        <span class="mono">01 · A jornada</span>
+        <p class="secao-nome">A jornada</p>
         <h1>Onde estive</h1>
         <p class="lead">Começa no Porto. Já passei por outros lugares, mas não anotei quase nada. Daqui pra frente eu vou marcando.</p>
         <p class="aviso" id="aviso-exemplo" hidden><strong>Lugares de exemplo.</strong> Apague-os em dados.js e registre os seus para o mapa e os quilômetros passarem a contar a sua viagem.</p>
@@ -40,18 +39,18 @@
 
     <section class="secao" style="padding-top:0">
       <div class="wrap">
-        <div class="stats-faixa" aria-label="A jornada em números">
-          <div class="stat"><span class="num" data-stat="km">0</span><span class="mono">km percorridos</span></div>
-          <div class="stat"><span class="num" data-stat="lugares">0</span><span class="mono">lugares</span></div>
-          <div class="stat"><span class="num" data-stat="paises">0</span><span class="mono">países</span></div>
-          <div class="stat"><span class="num" data-stat="terra">0%</span><span class="mono">de uma volta à Terra</span></div>
-        </div>
+        <div id="mapa" role="region" aria-label="Mapa interativo dos lugares visitados"></div>
 
-        <div class="jornada-grade">
-          <div id="mapa" role="region" aria-label="Mapa interativo dos lugares visitados"></div>
-          <ol class="lista-lugares" id="lista-lugares" aria-label="Lista dos lugares"></ol>
+        <h2 class="carimbos-titulo">Carimbos</h2>
+        <ol class="pagina-carimbos" id="lista-lugares" aria-label="Lugares, em ordem de data"></ol>
+
+        <div class="stats-faixa" id="numeros" aria-label="A jornada em números" hidden>
+          <div class="stat"><span class="num" data-stat="km">0</span><span class="rotulo">km percorridos</span></div>
+          <div class="stat"><span class="num" data-stat="lugares">0</span><span class="rotulo">lugares</span></div>
+          <div class="stat"><span class="num" data-stat="paises">0</span><span class="rotulo">países</span></div>
+          <div class="stat"><span class="num" data-stat="terra">0%</span><span class="rotulo">de uma volta à Terra</span></div>
         </div>
-        <p class="mono" style="margin-top:1rem;color:var(--tinta-suave)">Distância calculada em linha reta entre os lugares, por ordem de data.</p>
+        <p class="nota-mapa" id="nota-km" hidden>Distância calculada em linha reta entre os lugares, por ordem de data.</p>
       </div>
     </section>
   </main>

@@ -6,7 +6,8 @@ Site estático (HTML, CSS e JavaScript), publicado pelo GitHub Pages em **https:
 
 Quase tudo está em **`dados.js`**: lugares do mapa, diário, desvios e links das redes. Copie um bloco, cole logo abaixo e mude os textos.
 
-- **Mapa e quilômetros:** cada lugar precisa de `lat` e `lng` (no Google Maps, clique com o botão direito num ponto e copie os dois números). A rota e o contador seguem a ordem das datas.
+- **Mapa e quilômetros:** cada lugar precisa de `lat` e `lng` (no Google Maps, clique com o botão direito num ponto e copie os dois números). A rota e os carimbos seguem a ordem das datas. O contador de quilômetros aparece a partir do segundo lugar.
+- **Página inicial:** mostra sozinha o lugar mais recente, a última entrada do diário e as primeiras fotos dos desvios.
 - **Fotos:** coloque a imagem nesta mesma pasta (ex.: `porto.jpg`) e escreva `foto: "porto.jpg"`. Reduza antes, até uns 300 KB.
 - **Áudios:** coloque o arquivo nesta pasta e use `src: "arquivo.mp3"`.
 - **Vídeos:** cole o link do YouTube em `video:`.
@@ -26,7 +27,9 @@ style.css         identidade visual (cores no topo do arquivo)
 dados.js          TODO o conteúdo
 main.js           topo, rodapé, contadores, diário, desvios
 mapa.js           mapa
+404.html          página que aparece quando o link não existe
 leaflet.*         biblioteca do mapa (não editar)
+*.woff2           fontes do site (não editar)
 compartilhar.jpg  imagem que aparece ao compartilhar o link
 CNAME             endereço do site (não apagar)
 ```

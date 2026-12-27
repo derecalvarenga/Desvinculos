@@ -43,6 +43,34 @@
     return { km: Math.round(km), lugares: l.length, paises: Object.keys(paises).length, terra: (km / 40075) * 100 };
   }
 
+  /* ---------- carimbo de passaporte: um por lugar, desenhado a partir dos dados ---------- */
+  var CORES = ["#B65E3C", "#263B32", "#8A6414"];
+  var GIROS = [-8, 5, -3, 9, -6, 3];
+  function carimbo(l, i) {
+    var cor = CORES[i % CORES.length], giro = GIROS[i % GIROS.length], id = "arco" + i + "-" + Math.random().toString(36).slice(2, 7);
+    var nome = String(l.nome || "").toUpperCase(), pais = String(l.pais || "").toUpperCase();
+    var p = String(l.data || "").split("-");
+    var mes = p[1] ? MESES[parseInt(p[1], 10) - 1].slice(0, 3).toUpperCase() : "";
+    var dia = p[2] ? parseInt(p[2], 10) + " " : "";
+    function corpo(txt, largura, max) { return Math.min(max, largura / (Math.max(txt.length, 1) * 0.68)).toFixed(1); }
+    var dentro;
+    if (i % 3 === 1) {
+      dentro = '<rect x="6" y="34" width="188" height="132" rx="8" stroke-width="5"/><rect x="15" y="43" width="170" height="114" rx="4" stroke-width="1.5"/>' +
+        '<g class="tinta"><text x="100" y="88" font-size="' + corpo(nome, 156, 32) + '" font-weight="700">' + esc(nome) + '</text>' +
+        '<text x="100" y="113" font-size="' + corpo(pais, 156, 15) + '">' + esc(pais) + '</text><text x="100" y="143" font-size="17" font-weight="700">' + dia + mes + " " + p[0] + "</text></g>";
+    } else {
+      dentro = '<circle cx="100" cy="100" r="93" stroke-width="5"/><circle cx="100" cy="100" r="60" stroke-width="1.5"/>' +
+        '<path id="' + id + 'a" d="M30 100a70 70 0 0 1 140 0" stroke="none"/><path id="' + id + 'b" d="M15 100a85 85 0 0 0 170 0" stroke="none"/>' +
+        '<g class="tinta"><text font-size="' + corpo(nome, 200, 24) + '" font-weight="700" letter-spacing="2"><textPath href="#' + id + 'a" startOffset="50%">' + esc(nome) + '</textPath></text>' +
+        '<text font-size="' + corpo(pais, 200, 16) + '" letter-spacing="2"><textPath href="#' + id + 'b" startOffset="50%">' + esc(pais) + '</textPath></text>' +
+        '<text x="100" y="101" font-size="32" font-weight="700">' + dia + mes + '</text><text x="100" y="126" font-size="19">' + esc(p[0]) + "</text></g>";
+    }
+    return '<svg class="selo" viewBox="0 0 200 200" aria-hidden="true" style="--cor:' + cor + ";--giro:" + giro + 'deg">' + dentro + "</svg>";
+  }
+  window.dvCarimbo = carimbo;
+
+  function slug(d) { return "d-" + String(d.data || "") + "-" + String(d.titulo || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+
   var reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function animarNumero(el, alvo, formato) {
@@ -60,6 +88,8 @@
 
   function preencherEstatisticas() {
     var s = estatisticas();
+    /* os números só aparecem a partir do segundo lugar: antes disso é tudo zero */
+    ["numeros", "nota-km"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = s.lugares < 2; });
     var inteiro = function (v) { return Math.round(v).toLocaleString("pt-BR"); };
     var decimal = function (v) { return v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%"; };
     document.querySelectorAll("[data-stat]").forEach(function (el) {
@@ -147,6 +177,36 @@
     });
   }
 
+  /* ---------- Início: tudo sai do dados.js ---------- */
+  function montarInicio() {
+    var faixa = document.getElementById("faixa-lugar");
+    if (!faixa) return;
+    var l = lugaresOrdenados(), u = l[l.length - 1];
+    if (!u) faixa.hidden = true;
+    else faixa.innerHTML = '<div class="wrap faixa-grade"><div class="faixa-selo">' + carimbo(u, l.length - 1) + "</div>" +
+      "<div><h2>" + esc(u.nome) + ", " + esc(u.pais) + "</h2>" + (u.titulo ? '<p class="faixa-titulo">' + esc(u.titulo) + "</p>" : "") +
+      "<p>" + esc(u.historia) + '</p><p><a class="segue" href="jornada.html">Abrir o mapa</a></p></div>' +
+      (l.length > 1 ? '<dl class="faixa-numeros"><div><dd data-stat="km">0</dd><dt>km percorridos</dt></div><div><dd data-stat="lugares">0</dd><dt>lugares</dt></div><div><dd data-stat="paises">0</dd><dt>países</dt></div></dl>' : "") + "</div>";
+
+    var e = (D.diario || []).slice().sort(function (a, b) { return String(b.data).localeCompare(String(a.data)); })[0];
+    if (e) {
+      document.getElementById("inicio-diario").hidden = false;
+      var t = e.texto || [];
+      document.getElementById("ultima-entrada").innerHTML = '<article class="folha"><p class="folha-data">' + esc(fmtData(e.data)) + "</p><h3>" + esc(e.titulo) + "</h3>" +
+        t.slice(0, 2).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
+        '<p><a class="segue" href="diario.html#' + slug(e) + '">' + (t.length > 2 ? "Continuar lendo" : "Abrir o diário") + "</a></p></article>";
+    }
+
+    var fotos = (D.desvios || []).filter(function (d) { return d.tipo === "foto" && d.src; }).slice(0, 2);
+    var falas = (D.desvios || []).filter(function (d) { return d.tipo === "frase"; }).slice(0, 1);
+    if (fotos.length || falas.length) {
+      document.getElementById("inicio-desvios").hidden = false;
+      var pecas = fotos.map(cartaoDesvio);
+      pecas.splice(1, 0, falas.map(cartaoDesvio).join(""));
+      document.getElementById("ultimos-desvios").innerHTML = pecas.join("");
+    }
+  }
+
   /* ---------- Diário ---------- */
   function montarDiario() {
     var lista = document.getElementById("lista-diario");
@@ -160,15 +220,15 @@
     function desenhar() {
       var vistos = itens.filter(function (i) { return !ativo || (i.tags || []).indexOf(ativo) >= 0; });
       if (!vistos.length) { lista.innerHTML = "<p>Ainda não escrevi nada aqui.</p>"; return; }
-      lista.innerHTML = vistos.map(function (i) {
+      lista.innerHTML = vistos.map(function (i, n) {
         var corpo = (i.texto || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
         var etiquetas = (i.tags || []).map(function (t) { return '<span class="etiqueta">' + esc(t) + "</span>"; }).join(" ");
-        return '<article class="entrada">' +
+        return '<article class="entrada" id="' + slug(i) + '">' +
           '<div class="meta mono"><span>' + esc(fmtData(i.data)) + "</span>" + etiquetas +
           (i.exemplo ? ' <span class="etiqueta exemplo">exemplo</span>' : "") + "</div>" +
-          "<h2>" + esc(i.titulo) + "</h2>" +
+          '<h2><a href="#' + slug(i) + '">' + esc(i.titulo) + "</a></h2>" +
           '<p class="resumo">' + esc(i.resumo) + "</p>" +
-          "<details><summary>Ler o texto</summary><div class=\"corpo\">" + corpo + "</div></details>" +
+          "<details" + (n === 0 || location.hash === "#" + slug(i) ? " open" : "") + "><summary>Ler o texto</summary><div class=\"corpo\">" + corpo + "</div></details>" +
           "</article>";
       }).join("");
     }
@@ -190,6 +250,43 @@
   }
 
   /* ---------- Desvios ---------- */
+  function cartaoDesvio(d) {
+    var ex = d.exemplo ? '<span class="etiqueta exemplo">exemplo</span> ' : "";
+    var data = d.data ? '<span class="data mono">' + ex + esc(fmtData(d.data)) + "</span>" : "";
+    if (d.tipo === "frase") return '<div class="desvio frase"><blockquote>' + esc(d.texto) + data + "</blockquote></div>";
+    if (d.tipo === "nota") return '<div class="desvio nota"><div class="bilhete">' + esc(d.texto) + data + "</div></div>";
+    if (d.tipo === "foto") {
+      var img = d.src ? '<button type="button" class="abre-foto" aria-label="Ampliar a foto: ' + esc(d.legenda || "") + '"><img src="' + esc(d.src) + '" alt="' + esc(d.legenda || "Fotografia do Desvínculos") + '" loading="lazy"></button>'
+        : '<div class="vaga mono">a sua foto entra aqui<br>(veja dados.js)</div>';
+      return '<figure class="desvio foto">' + img + "<figcaption>" + esc(d.legenda) + data + "</figcaption></figure>";
+    }
+    if (d.tipo === "audio") {
+      var player = d.src ? '<audio controls preload="none" src="' + esc(d.src) + '"></audio>'
+        : '<p class="mono" style="margin:.6rem 0 0">o áudio entra aqui</p>';
+      return '<div class="desvio audio"><div class="cartao"><strong>' + esc(d.legenda) + "</strong>" + player + data + "</div></div>";
+    }
+    return "";
+  }
+
+  /* foto ampliada: clique abre, clique ou Esc fecha */
+  function ligarFotos() {
+    var dlg = null;
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest(".abre-foto");
+      if (!b || !window.HTMLDialogElement) return;
+      if (!dlg) {
+        dlg = document.createElement("dialog");
+        dlg.className = "ampliada";
+        dlg.addEventListener("click", function () { dlg.close(); });
+        document.body.appendChild(dlg);
+      }
+      var img = b.querySelector("img");
+      dlg.setAttribute("aria-label", img.alt);
+      dlg.innerHTML = '<img src="' + esc(img.getAttribute("src")) + '" alt="' + esc(img.alt) + '"><button type="button" class="botao">Fechar</button>';
+      dlg.showModal();
+    });
+  }
+
   function montarDesvios() {
     var grade = document.getElementById("grade-desvios");
     if (!grade) return;
@@ -198,27 +295,9 @@
     var NOMES = { frase: "Frases", nota: "Notas", foto: "Fotos", audio: "Áudios" };
     var ativo = "";
 
-    function cartao(d) {
-      var ex = d.exemplo ? '<span class="etiqueta exemplo">exemplo</span> ' : "";
-      var data = d.data ? '<span class="data mono">' + ex + esc(fmtData(d.data)) + "</span>" : "";
-      if (d.tipo === "frase") return '<div class="desvio frase"><blockquote>' + esc(d.texto) + data + "</blockquote></div>";
-      if (d.tipo === "nota") return '<div class="desvio nota"><div class="bilhete">' + esc(d.texto) + data + "</div></div>";
-      if (d.tipo === "foto") {
-        var img = d.src ? '<img src="' + esc(d.src) + '" alt="' + esc(d.legenda || "Fotografia do Desvínculos") + '" loading="lazy">'
-          : '<div class="vaga mono">a sua foto entra aqui<br>(veja dados.js)</div>';
-        return '<figure class="desvio foto">' + img + "<figcaption>" + esc(d.legenda) + data + "</figcaption></figure>";
-      }
-      if (d.tipo === "audio") {
-        var player = d.src ? '<audio controls preload="none" src="' + esc(d.src) + '"></audio>'
-          : '<p class="mono" style="margin:.6rem 0 0">o áudio entra aqui</p>';
-        return '<div class="desvio audio"><div class="cartao"><strong>' + esc(d.legenda) + "</strong>" + player + data + "</div></div>";
-      }
-      return "";
-    }
-
     function desenhar() {
       var v = itens.filter(function (d) { return !ativo || d.tipo === ativo; });
-      grade.innerHTML = v.length ? v.map(cartao).join("") : "<p>Ainda não há desvios deste tipo.</p>";
+      grade.innerHTML = v.length ? v.map(cartaoDesvio).join("") : "<p>Ainda não há desvios deste tipo.</p>";
     }
 
     if (filtros) {
@@ -241,7 +320,11 @@
   /* ---------- arranque ---------- */
   montarTopo();
   montarRodape();
+  montarInicio();
   preencherEstatisticas();
   montarDiario();
   montarDesvios();
+  ligarFotos();
+  /* o diário é montado aqui; só agora dá para ir até a entrada do link */
+  if (location.hash.indexOf("#d-") === 0) { var alvo = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (alvo) alvo.scrollIntoView(); }
 })();
