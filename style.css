@@ -533,3 +533,9 @@ p { margin: 0 0 1.1em; }
   .faixa-selo .selo { animation: none; }
   .botao { transition: none; }
 }
+
+/* ---------- Contato e privacidade ---------- */
+.news-nota { margin: 0.8rem 0 0; font-size: 0.95rem; }
+.rodape-links { margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; font-size: 0.95rem; }
+.texto-corrido { max-width: 680px; }
+.texto-corrido h2 { font-size: 1.6rem; margin: 2.2rem 0 0.6rem; }

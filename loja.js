@@ -19,7 +19,9 @@
       '<input type="email" id="email-loja" name="EMAIL" placeholder="seu e-mail" autocomplete="email" required>' +
       '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">' +
       '<input type="hidden" name="locale" value="pt">' +
-      '<button class="botao" type="submit">Me avisa</button></form><p class="news-msg" id="msg-loja" role="status"></p></div>';
+      '<button class="botao" type="submit">Me avisa</button></form><p class="news-msg" id="msg-loja" role="status"></p>' +
+      '<p class="loja-nota">Seu e-mail fica só na newsletter, guardado no Brevo, o serviço que envia as cartas. Para sair, use o link no fim de qualquer carta' +
+      (D.contato ? " ou escreva para " + esc(D.contato) : "") + ".</p></div>";
     var form = document.getElementById("form-loja");
     if (action) form.setAttribute("action", action);
     form.addEventListener("submit", function (e) {

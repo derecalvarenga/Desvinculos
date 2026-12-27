@@ -19,6 +19,9 @@ window.DESVINCULOS = {
     x: "https://x.com/DerecAlvarenga"
   },
 
+  /* ---------- Contato (aparece no rodapé e na loja) ---------- */
+  contato: "desvinculos@gmail.com",
+
   /* ---------- Newsletter ----------
      Cole aqui o endereço do formulário do serviço que escolher
      (Buttondown, MailerLite, Formspree...). Explicação no README. */

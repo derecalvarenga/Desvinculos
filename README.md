@@ -22,6 +22,7 @@ jornada.html      mapa interativo e contador de distância
 diario.html       diário
 desvios.html      fotos, frases, áudios e notas
 quem-sou.html     Derec Alvarenga
+privacidade.html  aviso de privacidade (mudou de serviço? atualize aqui)
 obrigado.html     confirmação da newsletter (Brevo)
 style.css         identidade visual (cores no topo do arquivo)
 dados.js          TODO o conteúdo

@@ -28,3 +28,4 @@
   .oferta { grid-template-columns: 1fr; }
   .compra .botao { flex: 1 1 100%; text-align: center; }
 }
+.loja-vazia .loja-nota { font-size: 1rem; color: var(--tinta-suave); margin-top: 1.4rem; }

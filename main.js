@@ -156,6 +156,7 @@
       '<input type="hidden" name="locale" value="pt">' +
       '<button class="botao" type="submit">Pode mandar</button>' +
       "</form>" +
+      '<p class="news-nota">Dá para sair quando quiser. <a href="privacidade.html">Como eu cuido do seu e-mail</a>.</p>' +
       '<p class="news-msg" id="news-msg" role="status"></p></div>' +
       "<div><h3>No site</h3><ul>" + navLinks + "</ul></div>" +
       "<div><h3>Nas redes</h3><ul>" +
@@ -165,6 +166,7 @@
       '<div class="mrz" aria-hidden="true">P&lt;DESVINCULOS&lt;&lt;ALVARENGA&lt;DEREC&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>' +
       "SEMFRONTEIRAS&lt;&lt;0000000&lt;&lt;LIVRE&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>" +
       '<p class="copia mono">© ' + new Date().getFullYear() + " Desvínculos · Derec Alvarenga</p>" +
+      '<p class="rodape-links">' + (D.contato ? '<a href="mailto:' + esc(D.contato) + '">' + esc(D.contato) + "</a>" : "") + '<a href="privacidade.html">Privacidade</a></p>' +
       "</div>";
 
     var form = document.getElementById("form-news"), msg = document.getElementById("news-msg");
