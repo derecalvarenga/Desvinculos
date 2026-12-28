@@ -16,7 +16,7 @@ Quase tudo está em **`dados.js`**: lugares do mapa, diário, desvios e links da
 - **Aviso dos documentos:** o bloco `avisos` no `dados.js` coloca um convite para os documentos italianos em todas as páginas da Itália. No diário, basta usar a tag `itália`.
 - **"Morar em" no menu:** só aparece quando existe pelo menos um guia.
 
-- **Versão dos arquivos:** as páginas chamam `dados.js`, `main.js` e `style.css` com um número no fim (`?v=2026-12-28-9`). A cada publicação, troque esse número em todas as páginas; é isso que faz o celular buscar a versão nova. De uma vez só: `sed -i -E 's/\?v=[^"]*"/?v=NOVA-VERSAO"/g' *.html` (no Mac, `sed -i '' -E ...`).
+- **Versão dos arquivos:** as páginas chamam `dados.js`, `main.js` e `style.css` com um número no fim (`?v=2026-12-28-10`). A cada publicação, troque esse número em todas as páginas; é isso que faz o celular buscar a versão nova. De uma vez só: `sed -i -E 's/\?v=[^"]*"/?v=NOVA-VERSAO"/g' *.html` (no Mac, `sed -i '' -E ...`).
 
 O site muda no ar um ou dois minutos depois que as alterações chegam à branch `main` no GitHub.
 

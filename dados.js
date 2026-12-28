@@ -33,6 +33,7 @@ window.DESVINCULOS = {
      Um bloco por serviço. O menu "Serviços" aparece quando houver pelo menos um.
      grupo: o título da seção. Serviços do mesmo grupo ficam juntos; outro país de
      documentos (português, irlandês, suíço) é só mais um bloco com grupo "Documentos".
+     preco: lista, uma linha por preço. nota: o aviso que vem logo abaixo.
      parceiro: nome da empresa, quando o serviço não for seu (aparece na lista).
      Produto físico não entra aqui: fica guardado para a loja (desvinculos.com/loja). */
   servicos: [
@@ -40,7 +41,8 @@ window.DESVINCULOS = {
       grupo: "Documentos",
       nome: "Documentos italianos",
       frase: "Certidão de nascimento, casamento ou óbito e antecedentes criminais. Eu solicito na Itália, providencio a apostila e envio para o Brasil.",
-      preco: "A partir de 300 €",
+      preco: ["Certidão civil: 300 €", "Certidão religiosa: 400 €", "Antecedentes criminais: 300 €"],
+      nota: "Esse é o meu preço por documento. Taxas cobradas pelo comune, pela paróquia ou pela cúria são à parte.",
       parceiro: "",
       link: "documentos-italianos"
     }
@@ -52,17 +54,17 @@ window.DESVINCULOS = {
   produto: {
     nome: "Documentos italianos",
     frase: "Certidão de nascimento, casamento ou óbito e antecedentes criminais. Eu solicito na Itália, providencio a apostila e envio para o Brasil.",
-    precos: [["Certidão de comune", "300 €"], ["Certidão de paróquia", "400 €"], ["Antecedentes criminais", "300 €"]],
-    notaPreco: "Valor por documento, já com a apostila e o envio para o Brasil. Só fica à parte a taxa que alguns comuni, paróquias ou cúrias cobram pela certidão.",
+    precos: [["Certidão civil", "300 €"], ["Certidão religiosa", "400 €"], ["Antecedentes criminais", "300 €"]],
+    notaPreco: "Esse é o meu preço por documento, já com a apostila e o envio para o Brasil. As taxas adicionais ficam à parte: cada comune decide se cobra e quanto cobra, e a paróquia ou a cúria também podem cobrar. Eu confirmo o valor antes de a gente fechar.",
     texto: ["Quem cuida do seu pedido sou eu, Derec Alvarenga. Atendo todos os comuni da Itália.", "Importante: eu não faço pesquisa. Para as certidões, você precisa saber em qual comune ou paróquia o registro está. Se ainda não sabe, o primeiro passo é uma pesquisa genealógica, com outro profissional."],
     incluiTitulo: "O que eu solicito",
-    inclui: ["Certidão de nascimento", "Certidão de casamento", "Certidão de óbito", "Registros de paróquia, como o batismo", "Certificado de antecedentes criminais da Itália (casellario giudiziale)"],
+    inclui: ["Certidão civil, feita pelo comune: nascimento, casamento ou óbito", "Certidão religiosa, feita pela paróquia: batismo, por exemplo", "Certificado de antecedentes criminais da Itália (casellario giudiziale)"],
     passos: ["Você me diz por e-mail qual documento precisa.", "Eu consulto o órgão responsável para confirmar valores e taxas adicionais.", "Eu te passo o total e o prazo estimado.", "Só depois disso a gente fecha o contrato e eu começo."],
     precisa: ["Qual documento você quer", "Para certidão: o comune ou a paróquia, o nome completo no registro, a data ou o ano e, se souber, o nome dos pais", "Para antecedentes criminais: o seu nome completo e a data e o lugar em que você nasceu"],
     perguntasTitulo: "Antes de pedir",
     perguntas: [
       ["Posso pedir os antecedentes criminais de outra pessoa?", "Não. Quem pede é a própria pessoa. Para eu solicitar em seu nome, você assina uma autorização e manda cópia de um documento de identidade. Eu explico como, depois que a gente fechar."],
-      ["Por que pode ter taxa a mais?", "Alguns comuni cobram pela certidão, outros não. Desde 2025, a lei italiana permite cobrar até 300 € por certidão com mais de cem anos de outra pessoa. Documentos de paróquia costumam precisar do reconhecimento da cúria, que também pode ter taxa."],
+      ["Por que pode ter taxa a mais?", "Os 300 € e os 400 € são o meu preço. A taxa é do comune, e cada um decide a sua: alguns cobram pela certidão, outros não. Desde 2025, a lei italiana permite cobrar até 300 € por certidão com mais de cem anos de outra pessoa. Documentos de paróquia costumam precisar do reconhecimento da cúria, que também pode ter taxa."],
       ["Quanto tempo demora?", "Depende do órgão, da apostila e do correio. Eu passo uma estimativa antes de fechar."],
       ["Você diz se eu tenho direito à cidadania?", "Não. Isso é com um advogado. Eu cuido só do documento."]
     ],
