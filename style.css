@@ -570,3 +570,7 @@ p { margin: 0 0 1.1em; }
 .guia-foto { margin: 1.6rem 0; }
 .guia-foto img { width: 100%; height: auto; }
 .guia-foto figcaption { margin-top: 0.45rem; font-size: 0.92rem; line-height: 1.4; color: var(--tinta-suave); }
+
+/* aviso de serviço nas páginas de um país */
+.servico { max-width: 680px; margin-top: 3rem; padding: 1.5rem 1.5rem 0.6rem; background: var(--papel-3); border: 2px dashed var(--ferrugem); }
+.servico h2 { font-size: 1.5rem; margin: 0 0 0.5rem; }

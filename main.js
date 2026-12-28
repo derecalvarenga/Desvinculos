@@ -232,7 +232,7 @@
           (i.exemplo ? ' <span class="etiqueta exemplo">exemplo</span>' : "") + "</div>" +
           '<h2><a href="#' + slug(i) + '">' + esc(i.titulo) + "</a></h2>" +
           '<p class="resumo">' + esc(i.resumo) + "</p>" +
-          "<details" + (n === 0 || location.hash === "#" + slug(i) ? " open" : "") + "><summary>Ler o texto</summary><div class=\"corpo\">" + corpo + "</div></details>" +
+          "<details" + (n === 0 || location.hash === "#" + slug(i) ? " open" : "") + "><summary>Ler o texto</summary><div class=\"corpo\">" + corpo + avisoPorTag(i.tags) + "</div></details>" +
           "</article>";
       }).join("");
     }
@@ -264,6 +264,16 @@
     }).join("") + "</ul>";
   }
 
+  /* aviso de um serviço ligado ao país (veja "avisos" em dados.js) */
+  function avisoDe(pais) {
+    var a = (D.avisos || {})[pais];
+    return a ? '<aside class="servico"><h2>' + esc(a.titulo) + "</h2><p>" + esc(a.texto) + '</p><p><a class="botao" href="' + esc(a.link) + '">' + esc(a.botao) + "</a></p></aside>" : "";
+  }
+  function avisoPorTag(tags) {
+    var a = D.avisos || {}, p = Object.keys(a).filter(function (k) { return a[k].tag && (tags || []).indexOf(a[k].tag) >= 0; })[0];
+    return p ? avisoDe(p) : "";
+  }
+
   function montarGuias() {
     /* morar-em.html: a lista de países */
     var paises = document.getElementById("lista-paises");
@@ -280,11 +290,13 @@
         var v = guias.filter(function (g) { return g.tema === t.id; });
         return v.length ? '<section class="tema" id="' + esc(t.id) + '"><h2>' + esc(t.nome) + "</h2>" + listaGuias(v) + "</section>" : "";
       }).join("");
+      doPais.insertAdjacentHTML("afterend", avisoDe(doPais.getAttribute("data-pais")));
     }
 
     /* fim de um guia: outros guias do mesmo país */
     var outros = document.getElementById("outros-guias");
     if (outros) {
+      outros.insertAdjacentHTML("beforebegin", avisoDe(outros.getAttribute("data-pais")));
       var atual = location.pathname.split("/").pop().replace(/\.html$/, "");
       var mais = guiasDe(outros.getAttribute("data-pais")).filter(function (g) { return g.arquivo.replace(/\.html$/, "") !== atual; }).slice(0, 3);
       if (mais.length) { outros.hidden = false; outros.insertAdjacentHTML("beforeend", listaGuias(mais)); }

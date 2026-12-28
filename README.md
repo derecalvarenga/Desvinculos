@@ -13,9 +13,10 @@ Quase tudo está em **`dados.js`**: lugares do mapa, diário, desvios e links da
 - **Vídeos:** cole o link do YouTube em `video:`.
 
 - **Guias (Morar em...):** copie `_modelo-guia.html` com um nome novo (ex.: `portugal-custo-de-vida.html`), troque o que está em MAIÚSCULAS, acrescente um bloco em `guias` no `dados.js` e uma linha no `sitemap.xml`. No primeiro guia de um país, coloque também `morar-em.html` e a página do país no `sitemap.xml`. O guia aparece sozinho na página do país e na inicial.
+- **Aviso da loja:** o bloco `avisos` no `dados.js` coloca um convite para a loja em todas as páginas da Itália. No diário, basta usar a tag `itália`.
 - **"Morar em" no menu:** só aparece quando existe pelo menos um guia.
 
-- **Versão dos arquivos:** as páginas chamam `dados.js`, `main.js` e `style.css` com um número no fim (`?v=2026-12-28-4`). A cada publicação, troque esse número em todas as páginas; é isso que faz o celular buscar a versão nova. De uma vez só: `sed -i -E 's/\?v=[^"]*"/?v=NOVA-VERSAO"/g' *.html` (no Mac, `sed -i '' -E ...`).
+- **Versão dos arquivos:** as páginas chamam `dados.js`, `main.js` e `style.css` com um número no fim (`?v=2026-12-28-5`). A cada publicação, troque esse número em todas as páginas; é isso que faz o celular buscar a versão nova. De uma vez só: `sed -i -E 's/\?v=[^"]*"/?v=NOVA-VERSAO"/g' *.html` (no Mac, `sed -i '' -E ...`).
 
 O site muda no ar um ou dois minutos depois que as alterações chegam à branch `main` no GitHub.
 

@@ -119,6 +119,19 @@ window.DESVINCULOS = {
     { id: "dia-a-dia", nome: "Dia a dia" }
   ],
 
+  /* Aviso que aparece sozinho em tudo o que for do país: na página dele, no fim
+     de cada guia e nas entradas do diário com a tag indicada.
+     Para tirar, apague o bloco do país. */
+  avisos: {
+    italia: {
+      tag: "itália",
+      titulo: "Precisa de uma certidão italiana?",
+      texto: "Se você já sabe em que comune ou paróquia está o registro da sua família, eu solicito a certidão, faço a apostila e envio para o Brasil.",
+      botao: "Ver como funciona",
+      link: "loja"
+    }
+  },
+
   /* Cada guia é um arquivo próprio (copie _modelo-guia.html). Depois acrescente
      um bloco aqui. "Morar em" só aparece no menu quando houver o primeiro guia.
      {
