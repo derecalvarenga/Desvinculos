@@ -1,4 +1,14 @@
 /* Página das camisetas de coordenadas */
+@font-face { font-family: "Barlow"; src: url("barlow.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+.cam-logo { margin: 0; color: #E4DAC4; display: grid; justify-items: center; gap: 0.45rem; }
+.cam-logo svg { width: 58px; height: auto; display: block; }
+.cam-logo span { font: 500 1.05rem/1 "Barlow", Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.34em; margin-right: -0.34em; }
+.colecao-nota { margin: 0 0 1.2rem; }
+.colecao { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 1rem; }
+.colecao figure { margin: 0; }
+.colecao img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; }
+.colecao figcaption { margin-top: 0.5rem; font-size: 1rem; line-height: 1.35; }
+.colecao b { display: block; font-size: 1.1rem; }
 .cam { width: 100%; max-width: 1120px; margin: 0 auto; padding: clamp(2rem, 5vw, 3.6rem) 1.25rem 5rem; }
 .loja .cam h1 { max-width: 16ch; margin-bottom: 0.8rem; }
 .cam-frase { font-size: 1.25rem; line-height: 1.45; max-width: 46ch; margin: 0 0 2rem; }
@@ -51,4 +61,5 @@
   #peca { padding: 0.6rem 1.4rem; }
   .perto { position: sticky; top: 0; z-index: 5; margin-top: -1.6rem; box-shadow: 0 6px 14px rgba(41, 41, 37, 0.25); }
   .motivos ul { columns: 1; }
+  .colecao { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

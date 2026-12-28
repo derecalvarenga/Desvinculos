@@ -78,11 +78,20 @@ window.DESVINCULOS = {
     exemplo: [["São Paulo", "SP"], ["Porto", "Portugal"]],
     tamanhos: ["P", "M", "G", "GG", "XGG"],
     cores: [
-      { nome: "preta", pano: "#1D1E1F", gola: "#151617", tinta: "#EFECE4" },
-      { nome: "off-white", pano: "#F1EFE9", gola: "#E4E1D8", tinta: "#1D1E1F", claro: true },
-      { nome: "areia", pano: "#D6C3A3", gola: "#C6B290", tinta: "#24312B", claro: true },
-      { nome: "verde", pano: "#2F4036", gola: "#26352C", tinta: "#E4DAC4" },
-      { nome: "terracota", pano: "#94492C", gola: "#7E3C23", tinta: "#F3E8D8" }
+      { nome: "verde", pano: "#333A2B", gola: "#292F22", tinta: "#DCC9AC" },
+      { nome: "preta", pano: "#1B1B1C", gola: "#131314", tinta: "#DCC9AC" },
+      { nome: "bege", pano: "#D5BFA0", gola: "#C6AF8F", tinta: "#26261F", claro: true },
+      { nome: "terracota", pano: "#8A4630", gola: "#763A27", tinta: "#F0DFC8" }
+    ],
+    /* conceitos: nome, frase, foto, descrição. Apague a lista para esconder a seção. */
+    colecao: [
+      ["Essência", "Simples. Atemporal.", "modelo-essencia.jpg", "Camiseta bege com o logo pequeno no peito"],
+      ["Horizontes", "Explore. Sinta. Viva.", "modelo-horizontes.jpg", "Camiseta preta com foto de paisagem"],
+      ["Sem Fronteiras", "Liberdade em cada detalhe.", "modelo-fronteiras.jpg", "Camiseta bege com Sem Fronteiras escrito à mão"],
+      ["Recomeços", "Sempre é possível recomeçar.", "modelo-recomecos.jpg", "Moletom preto com capuz e logo no peito"],
+      ["Mundo Livre", "Um mundo. Muitos caminhos.", "modelo-mundo.jpg", "Moletom verde com o contorno do mapa"],
+      ["Explorador", "Descubra o seu próximo destino.", "modelo-explorador.jpg", "Polo preta com logo no peito e coordenadas na manga"],
+      ["Liberdade", "Vista o que te move.", "modelo-liberdade.jpg", "Camiseta curta bege com logo no peito"]
     ]
   },
 

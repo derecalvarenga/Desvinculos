@@ -57,50 +57,70 @@
   }).join("");
   function val(n) { var e = form.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ""; }
 
-  /* a estampa: devolve o desenho e a altura, com centro em x = 0 */
+  var LOGO = "M210 0H610A265 268 0 0 1 610 536H245L560 197L610 245L424 445H600A170 177.5 0 0 0 600 90H342L302 142ZM0 536L385 152H498L135 536Z";
+  /* logo com largura w, centrado em x = 0, começando em y */
+  function logo(w, y, tinta) { return '<path transform="translate(' + (-w / 2) + " " + y + ") scale(" + w / 875 + ')" fill="' + tinta + '" d="' + LOGO + '"/>'; }
+  /* texto com largura fixa: fica igual em qualquer aparelho */
+  function texto(t, x, y, tam, tinta, larg) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Barlow, Arial, sans-serif" font-weight="500" font-size="' + tam + '" textLength="' + larg + '" fill="' + tinta + '" xml:space="preserve">' + esc(t) + "</text>";
+  }
+  function largura(t, tam) { return Math.round(t.length * tam * 0.6); }
+  function dados(l) { return l ? coord(l) : "00.0000° N  00.0000° E"; }
+  function lugares(dois) { return dois ? [est.a, est.b] : [est.a]; }
+
+  /* estampa do peito, e a versão ampliada das duas */
   function arte(dois, tinta) {
-    var y = 0, s = "", nomes = $("nomes").checked;
-    function linha(t, tam, peso) {
-      y += tam;
-      s += '<text x="0" y="' + y + '" text-anchor="middle" font-family="Space Mono, Courier New, monospace" font-size="' + tam + '" font-weight="' + (peso || 400) + '" fill="' + tinta + '" xml:space="preserve">' + esc(t) + "</text>";
-      y += 7;
-    }
-    function lugar(l) {
-      if (nomes && l && l.nome) linha(l.nome, 17, 700);
-      linha(l ? coord(l) : "00.0000° N  00.0000° E", 17);
-    }
-    lugar(est.a);
-    if (dois) {
-      /* o traço que se solta: o vínculo entre um lugar e o outro */
-      y += 13;
-      s += '<path d="M-64 ' + (y + 3) + "H-7M7 " + (y - 3) + 'H64" stroke="' + tinta + '" stroke-width="2.4" fill="none"/>';
-      y += 13;
-      lugar(est.b);
-    }
-    var x = $("extra").value.trim();
-    if (x) { y += 9; linha(x, 15); }
+    var y = 0, s = logo(44, 0, tinta), nomes = $("nomes").checked, x = $("extra").value.trim();
+    function linha(t, tam) { y += tam; s += texto(t, 0, y, tam, tinta, largura(t, tam)); y += 7; }
+    y = 44;
+    lugares(dois).forEach(function (l, i) {
+      if (i) { s += '<path d="M-64 ' + (y + 11) + "H-7M7 " + (y + 5) + 'H64" stroke="' + tinta + '" stroke-width="2" fill="none"/>'; y += 22; }
+      if (nomes && l && l.nome) linha(l.nome, 17);
+      linha(dados(l), 18);
+    });
+    if (x) { y += 7; linha(x, 15); }
     return { s: s, h: y - 7 };
+  }
+
+  /* estampa das costas: logo na gola, coordenadas na vertical, montanha embaixo */
+  function costas(dois, tinta) {
+    var nomes = $("nomes").checked, x = $("extra").value.trim(), ini = 218, fim = 742, vao = 74;
+    var ts = lugares(dois).map(function (l) { return (nomes && l && l.nome ? l.nome.toUpperCase() + "   " : "") + dados(l); });
+    var n = ts.join("").length, tam = Math.min(21, (fim - ini - (ts.length - 1) * vao - 60) / (n * 0.6));
+    var tot = ts.reduce(function (t, k) { return t + largura(k, tam); }, 0) + (ts.length - 1) * vao, p = (ini + fim - tot) / 2;
+    var traco = function (de, ate, dx) { return '<path d="M' + dx + " " + de + "V" + ate + '" stroke="' + tinta + '" stroke-width="2.2"/>'; };
+    var s = logo(66, 150, tinta) + traco(ini - 8, p - 16, 0) + traco(p + tot + 16, fim + 8, 0);
+    ts.forEach(function (t, i) {
+      var w = largura(t, tam);
+      s += '<g transform="translate(0 ' + (p + w / 2) + ') rotate(90)">' + texto(t, 0, tam * 0.35, tam, tinta, w) + "</g>";
+      p += w;
+      if (i < ts.length - 1) s += traco(p + 14, p + 34, -3) + traco(p + 40, p + 60, 3);
+      p += vao;
+    });
+    s += '<path d="M-118 822L-84 803L-66 810L-34 781L-22 788L2 762L24 786L36 780L62 806L80 798L118 822M2 762L-8 782L-20 800M-34 781L-46 799M36 780L46 800" fill="none" stroke="' + tinta + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+    return s + (x ? texto(x, 0, 852, 17, tinta, largura(x, 17)) : "");
   }
 
   var CORPO = "M352 92C392 128 508 128 548 92C600 106 650 122 690 142C738 168 766 214 786 262L850 412C812 436 770 452 724 462L686 366C682 440 686 720 694 896C620 916 280 916 206 896C214 720 218 440 214 366L176 462C130 452 88 436 50 412L114 262C134 214 162 168 210 142C250 122 300 106 352 92Z";
 
   function desenhar() {
-    var dois = val("tipo") === "2", cor = C.cores[+val("cor") || 0], a = arte(dois, cor.tinta), claro = cor.claro;
+    var dois = val("tipo") === "2", atras = val("pos") === "costas", cor = C.cores[+val("cor") || 0], a = arte(dois, cor.tinta), claro = cor.claro;
     $("campo-b").hidden = !dois;
     $("rot-a").textContent = dois ? "De onde você saiu" : "O seu lugar";
     $("nome-cor").textContent = cor.nome;
     var descr = "Camiseta " + cor.nome + " com " + (est.a ? coord(est.a) : "coordenadas") + (dois && est.b ? " e " + coord(est.b) : "");
+    var gola = atras ? "C400 106 500 106 548 92" : "C392 128 508 128 548 92", corpo = CORPO.replace("C392 128 508 128 548 92", gola);
     $("peca").innerHTML = '<svg viewBox="30 60 840 880" role="img" aria-label="' + esc(descr) + '"><defs>' +
-      '<clipPath id="cp"><path d="' + CORPO + '"/></clipPath>' +
+      '<clipPath id="cp"><path d="' + corpo + '"/></clipPath>' +
       '<filter id="bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter></defs>' +
-      '<path d="' + CORPO + '" fill="#000" fill-opacity=".22" filter="url(#bl)" transform="translate(0 14)"/>' +
-      '<path d="M352 92C400 78 500 78 548 92C508 130 392 130 352 92Z" fill="' + cor.gola + '"/><path d="' + CORPO + '" fill="' + cor.pano + '"/>' +
+      '<path d="' + corpo + '" fill="#000" fill-opacity=".22" filter="url(#bl)" transform="translate(0 14)"/>' +
+      '<path d="M352 92C400 78 500 78 548 92C508 130 392 130 352 92Z" fill="' + cor.gola + '"/><path d="' + corpo + '" fill="' + cor.pano + '"/>' +
       '<g clip-path="url(#cp)"><g filter="url(#bl)" fill="none" stroke-linecap="round" stroke-width="20">' +
       '<path d="M214 372C232 330 236 270 222 200M686 372C668 330 664 270 678 200M220 400C260 450 300 470 350 480M680 400C640 450 610 470 560 480M250 890C262 780 240 700 256 600M640 890C622 800 652 690 636 580M420 900C408 840 430 790 416 730" stroke="#000" stroke-opacity="' + (claro ? 0.13 : 0.4) + '"/>' +
       '<path d="M290 890C304 780 284 690 300 590M596 890C584 800 606 700 594 600M120 330C140 280 160 240 190 210M780 330C760 280 740 240 710 210" stroke="#fff" stroke-opacity="' + (claro ? 0.35 : 0.08) + '"/></g></g>' +
-      '<path d="M352 92C392 128 508 128 548 92L566 97C516 154 384 154 334 97Z" fill="' + cor.gola + '"/>' +
-      '<path d="M334 97C384 154 516 154 566 97M214 366C208 290 210 210 224 138M686 366C692 290 690 210 676 138M56 400C94 422 134 436 180 447M844 400C806 422 766 436 720 447M207 880C280 900 620 900 693 880" fill="none" stroke="#000" stroke-opacity="' + (claro ? 0.16 : 0.4) + '" stroke-width="2"/>' +
-      '<g transform="translate(450 236)">' + a.s + "</g></svg>";
+      '<path d="M352 92' + gola + "L566 97" + (atras ? "C510 130 390 130 334 97" : "C516 154 384 154 334 97") + 'Z" fill="' + cor.gola + '"/>' +
+      '<path d="M334 97' + (atras ? "C390 130 510 130 566 97" : "C384 154 516 154 566 97") + "M214 366C208 290 210 210 224 138M686 366C692 290 690 210 676 138M56 400C94 422 134 436 180 447M844 400C806 422 766 436 720 447M207 880C280 900 620 900 693 880" + '" fill="none" stroke="#000" stroke-opacity="' + (claro ? 0.16 : 0.4) + '" stroke-width="2"/>' +
+      '<g transform="translate(450 ' + (atras ? 0 : 222) + ')">' + (atras ? costas(dois, cor.tinta) : a.s) + "</g></svg>";
     var alt = Math.max(118, a.h + 52);
     $("perto").innerHTML = '<svg viewBox="-190 0 380 ' + alt + '" aria-hidden="true" style="background:' + cor.pano + '"><g transform="translate(0 ' + (alt - a.h) / 2 + ')">' + a.s + "</g></svg>";
     pedido(dois, cor);
@@ -115,6 +135,7 @@
     [est.a, dois ? est.b : null].forEach(function (l) {
       if (l) linhas.push((l.nome ? l.nome + (l.onde ? ", " + l.onde : "") + ": " : "") + coord(l), "Mapa: " + mapa(l));
     });
+    linhas.push("Estampa: " + (val("pos") === "costas" ? "nas costas" : "no peito"));
     linhas.push("Mostrar o nome: " + ($("nomes").checked ? "sim" : "não"));
     if (extra) linhas.push("Embaixo: " + extra);
     linhas.push("Cor: " + cor.nome, "Tamanho: " + val("tam"), "", "Cidade e estado para entrega:", "");
@@ -152,6 +173,10 @@
     });
   });
 
+  if ((C.colecao || []).length) {
+    $("colecao").hidden = false;
+    $("modelos").innerHTML = C.colecao.map(function (m) { return '<figure><img src="' + esc(m[2]) + '" alt="' + esc(m[3]) + '" loading="lazy"><figcaption><b>' + esc(m[0]) + "</b>" + esc(m[1]) + "</figcaption></figure>"; }).join("");
+  }
   form.addEventListener("change", desenhar);
   $("extra").addEventListener("input", desenhar);
   form.addEventListener("submit", function (e) { e.preventDefault(); });

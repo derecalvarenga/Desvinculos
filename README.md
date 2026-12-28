@@ -39,6 +39,9 @@ dados.js          TODO o conteúdo
 main.js           topo, rodapé, contadores, diário, desvios
 mapa.js           mapa
 camisetas.*       camiseta das coordenadas (desvinculos.com/camisetas); preços, cores e tamanhos em dados.js
+logo.svg          logo novo (letra D cortada), em vetor
+modelo-*.jpg      imagens de conceito da coleção: trocar por fotos reais antes de vender
+barlow.woff2      letra da estampa (Barlow, SIL Open Font License 1.1, github.com/jpt/barlow)
 cidades.js        cidades e coordenadas usadas na página das camisetas (GeoNames, CC BY 4.0)
 loja.*            página de venda isolada (desvinculos.com/loja), sem menu; o produto fica em dados.js
 404.html          página que aparece quando o link não existe
