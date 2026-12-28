@@ -68,6 +68,24 @@ window.DESVINCULOS = {
     notaFinal: "Uso os seus dados só para fazer o pedido. Não mande cópia de documento pessoal nem dados de cartão no primeiro e-mail."
   },
 
+  /* ---------- Camiseta das coordenadas (camisetas.html) ----------
+     Página pronta, mas ainda sem link no site e fora do Google.
+     Para abrir: preencha os preços e confira cores e tamanhos com a fábrica.
+     claro: true quando o tecido é claro. tinta: cor da estampa. */
+  camisetas: {
+    precoUm: "",
+    precoDois: "",
+    exemplo: [["São Paulo", "SP"], ["Porto", "Portugal"]],
+    tamanhos: ["P", "M", "G", "GG", "XGG"],
+    cores: [
+      { nome: "preta", pano: "#1D1E1F", gola: "#151617", tinta: "#EFECE4" },
+      { nome: "off-white", pano: "#F1EFE9", gola: "#E4E1D8", tinta: "#1D1E1F", claro: true },
+      { nome: "areia", pano: "#D6C3A3", gola: "#C6B290", tinta: "#24312B", claro: true },
+      { nome: "verde", pano: "#2F4036", gola: "#26352C", tinta: "#E4DAC4" },
+      { nome: "terracota", pano: "#94492C", gola: "#7E3C23", tinta: "#F3E8D8" }
+    ]
+  },
+
   /* ---------- A jornada: lugares no mapa ----------
      data: "AAAA-MM-DD" ou "AAAA-MM". A rota e os quilômetros seguem
      esta ordem cronológica. lat/lng: clique com o botão direito num
