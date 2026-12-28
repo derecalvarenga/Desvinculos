@@ -29,3 +29,9 @@
   .compra .botao { flex: 1 1 100%; text-align: center; }
 }
 .loja-vazia .loja-nota { font-size: 1rem; color: var(--tinta-suave); margin-top: 1.4rem; }
+
+/* serviço com mais de um preço */
+.precos { list-style: none; margin: 1.6rem 0 0; padding: 0; border-top: 2px solid var(--tinta); max-width: 560px; }
+.precos li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px dashed var(--linha); }
+.precos strong { font-size: 2.1rem; font-weight: 900; line-height: 1; color: var(--verde); white-space: nowrap; }
+.nota-preco { margin: 1rem 0 0; max-width: 60ch; font-size: 1rem; color: var(--tinta-suave); }
