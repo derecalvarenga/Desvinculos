@@ -48,15 +48,15 @@ window.DESVINCULOS = {
     nome: "Certidão italiana apostilada",
     frase: "Você já sabe onde está o registro da sua família. Eu solicito a certidão, providencio a apostila e envio para o Brasil.",
     precos: [["Certidão de comune", "300 €"], ["Certidão de paróquia", "400 €"]],
-    notaPreco: "Valor por documento. Taxas cobradas pelo comune, pela paróquia ou pela cúria são à parte e variam de lugar para lugar.",
+    notaPreco: "Valor por documento, já com a apostila e o envio para o Brasil. Só fica à parte a taxa que alguns comuni, paróquias ou cúrias cobram pela certidão.",
     texto: ["Quem cuida do seu pedido sou eu, Derec Alvarenga. Atendo todos os comuni da Itália.", "Importante: eu não faço pesquisa. Você precisa saber em qual comune ou paróquia o documento está. Se ainda não sabe, o primeiro passo é uma pesquisa genealógica, com outro profissional."],
     incluiTitulo: "O que eu faço",
-    inclui: ["Solicito a certidão no comune ou na paróquia", "Providencio a apostila", "Envio o documento para o seu endereço no Brasil"],
+    inclui: ["Solicito a certidão no comune ou na paróquia", "Providencio a apostila, já incluída no valor", "Envio para o seu endereço no Brasil, também incluído"],
     passos: ["Você me manda os dados do registro por e-mail.", "Eu consulto o comune ou a paróquia para confirmar valores e taxas adicionais.", "Eu te passo o total e o prazo estimado.", "Só depois disso a gente fecha o contrato e eu começo."],
     precisa: ["Comune ou paróquia onde está o registro", "Tipo de documento: nascimento, batismo, casamento ou óbito", "Nome completo da pessoa, como está no registro", "Data ou ano do registro", "Nomes dos pais, se você souber"],
     perguntasTitulo: "Antes de pedir",
     perguntas: [
-      ["Por que pode ter taxa a mais?", "Cada comune decide. Desde 2025, a lei italiana permite cobrar até 300 € por certidão com mais de cem anos de outra pessoa. Documentos de paróquia costumam precisar do reconhecimento da cúria, que também pode ter taxa."],
+      ["Por que pode ter taxa a mais?", "Alguns comuni cobram pela certidão, outros não. Desde 2025, a lei italiana permite cobrar até 300 € por certidão com mais de cem anos de outra pessoa. Documentos de paróquia costumam precisar do reconhecimento da cúria, que também pode ter taxa."],
       ["Quanto tempo demora?", "Depende do comune ou da paróquia, da apostila e do correio. Eu passo uma estimativa antes de fechar."],
       ["Você diz se eu tenho direito à cidadania?", "Não. Isso é com um advogado. Eu cuido só do documento."]
     ],
