@@ -115,6 +115,8 @@
   ];
   /* "Morar em" entra no menu quando existir o primeiro guia */
   if ((D.guias || []).length) PAGINAS.splice(2, 0, ["morar-em", "morar-em.html", "Morar em"]);
+  /* "Serviços" entra quando houver o primeiro serviço */
+  if ((D.servicos || []).length) PAGINAS.push(["servicos", "servicos.html", "Serviços"]);
 
   function montarTopo() {
     var el = document.getElementById("topo");
@@ -274,6 +276,15 @@
     return p ? avisoDe(p) : "";
   }
 
+  function montarServicos() {
+    var el = document.getElementById("lista-servicos");
+    if (el) el.innerHTML = '<ul class="guias">' + (D.servicos || []).map(function (s) {
+      return '<li><a href="' + esc(s.link) + '"><strong>' + esc(s.nome) + "</strong><span>" + esc(s.frase) + "</span>" +
+        (s.preco ? "<span><b>" + esc(s.preco) + "</b></span>" : "") +
+        (s.parceiro ? '<span class="guia-data">Serviço de parceiro: ' + esc(s.parceiro) + "</span>" : "") + "</a></li>";
+    }).join("") + "</ul>";
+  }
+
   function montarGuias() {
     /* morar-em.html: a lista de países */
     var paises = document.getElementById("lista-paises");
@@ -382,6 +393,7 @@
   preencherEstatisticas();
   montarDiario();
   montarGuias();
+  montarServicos();
   montarDesvios();
   ligarFotos();
   /* o diário é montado aqui; só agora dá para ir até a entrada do link */

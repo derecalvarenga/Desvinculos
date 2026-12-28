@@ -19,7 +19,7 @@ window.DESVINCULOS = {
     x: "https://x.com/DerecAlvarenga"
   },
 
-  /* ---------- Contato (aparece no rodapé e na loja) ---------- */
+  /* ---------- Contato (aparece no rodapé e na página da certidão) ---------- */
   contato: "desvinculos@gmail.com",
 
   /* ---------- Newsletter ----------
@@ -29,7 +29,21 @@ window.DESVINCULOS = {
     action: "https://58106fad.sibforms.com/serve/MUIFALBKd4FaMqou9C4-7NA5ThFQYtzT7-lal6bPeZSePx_6LdkjY8LKeivrw2vuNoZiAJAnLWxhTUiAPFMvuJ3Dr94IPN0f-_Pw1vbqxSwxvABDMfXmGyW_QfalER0Sovmsf27ppX7nzbqTs5VTQj6QrkqQQf4Fmmh-9dTxFic3K0S5d14EU7fDry0Z8ByYSNH5wBLwyUAVUl-eZA=="
   },
 
-  /* ---------- Loja: desvinculos.com/loja ----------
+  /* ---------- Serviços (servicos.html) ----------
+     Um bloco por serviço. O menu "Serviços" aparece quando houver pelo menos um.
+     parceiro: nome da empresa, quando o serviço não for seu (aparece na lista).
+     Produto físico não entra aqui: fica guardado para a loja (desvinculos.com/loja). */
+  servicos: [
+    {
+      nome: "Certidão italiana apostilada",
+      frase: "Você já sabe onde está o registro da sua família. Eu solicito a certidão, providencio a apostila e envio para o Brasil.",
+      preco: "300 € em comune, 400 € em paróquia",
+      parceiro: "",
+      link: "certidao-italiana"
+    }
+  ],
+
+  /* ---------- Página da certidão: desvinculos.com/certidao-italiana ----------
      Página separada: não tem menu nem link para o resto do site.
      Enquanto for null, ela avisa que ainda não há nada à venda.
      Quando houver produto, troque null por um bloco assim:
@@ -128,7 +142,7 @@ window.DESVINCULOS = {
       titulo: "Precisa de uma certidão italiana?",
       texto: "Se você já sabe em que comune ou paróquia está o registro da sua família, eu solicito a certidão, faço a apostila e envio para o Brasil.",
       botao: "Ver como funciona",
-      link: "loja"
+      link: "certidao-italiana"
     }
   },
 
