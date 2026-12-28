@@ -73,6 +73,9 @@ window.DESVINCULOS = {
      Para abrir: preencha os preços e confira cores e tamanhos com a fábrica.
      claro: true quando o tecido é claro. tinta: cor da estampa. */
   camisetas: {
+    aberta: false,   /* true: o convite da camiseta aparece sozinho em cada país que tem desenho em maravilhas.js */
+    paises: ["brasil", "portugal", "italia", "franca", "grecia", "egito"],
+    precoPais: "",
     precoUm: "",
     precoDois: "",
     exemplo: [["São Paulo", "SP"], ["Porto", "Portugal"]],
@@ -82,16 +85,6 @@ window.DESVINCULOS = {
       { nome: "preta", pano: "#1B1B1C", gola: "#131314", tinta: "#DCC9AC" },
       { nome: "bege", pano: "#D5BFA0", gola: "#C6AF8F", tinta: "#26261F", claro: true },
       { nome: "terracota", pano: "#8A4630", gola: "#763A27", tinta: "#F0DFC8" }
-    ],
-    /* conceitos: nome, frase, foto, descrição. Apague a lista para esconder a seção. */
-    colecao: [
-      ["Essência", "Simples. Atemporal.", "modelo-essencia.jpg", "Camiseta bege com o logo pequeno no peito"],
-      ["Horizontes", "Explore. Sinta. Viva.", "modelo-horizontes.jpg", "Camiseta preta com foto de paisagem"],
-      ["Sem Fronteiras", "Liberdade em cada detalhe.", "modelo-fronteiras.jpg", "Camiseta bege com Sem Fronteiras escrito à mão"],
-      ["Recomeços", "Sempre é possível recomeçar.", "modelo-recomecos.jpg", "Moletom preto com capuz e logo no peito"],
-      ["Mundo Livre", "Um mundo. Muitos caminhos.", "modelo-mundo.jpg", "Moletom verde com o contorno do mapa"],
-      ["Explorador", "Descubra o seu próximo destino.", "modelo-explorador.jpg", "Polo preta com logo no peito e coordenadas na manga"],
-      ["Liberdade", "Vista o que te move.", "modelo-liberdade.jpg", "Camiseta curta bege com logo no peito"]
     ]
   },
 

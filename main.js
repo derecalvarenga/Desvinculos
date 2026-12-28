@@ -265,9 +265,13 @@
   }
 
   /* aviso de um serviço ligado ao país (veja "avisos" em dados.js) */
+  function avisoCamiseta(pais) {
+    var c = D.camisetas, p = (D.paises || []).filter(function (x) { return x.id === pais; })[0];
+    return c && c.aberta && p && (c.paises || []).indexOf(pais) >= 0 ? '<aside class="servico"><h2>Camiseta ' + esc(p.nome) + '</h2><p>O lugar que todo mundo reconhece, com a coordenada exata dele.</p><p><a class="botao" href="camisetas#' + esc(pais) + '">Ver a camiseta</a></p></aside>' : "";
+  }
   function avisoDe(pais) {
     var a = (D.avisos || {})[pais];
-    return a ? '<aside class="servico"><h2>' + esc(a.titulo) + "</h2><p>" + esc(a.texto) + '</p><p><a class="botao" href="' + esc(a.link) + '">' + esc(a.botao) + "</a></p></aside>" : "";
+    return avisoCamiseta(pais) + (a ? '<aside class="servico"><h2>' + esc(a.titulo) + "</h2><p>" + esc(a.texto) + '</p><p><a class="botao" href="' + esc(a.link) + '">' + esc(a.botao) + "</a></p></aside>" : "");
   }
   function avisoPorTag(tags) {
     var a = D.avisos || {}, p = Object.keys(a).filter(function (k) { return a[k].tag && (tags || []).indexOf(a[k].tag) >= 0; })[0];

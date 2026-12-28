@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var D = window.DESVINCULOS || {}, C = D.camisetas, $ = function (i) { return document.getElementById(i); };
-  var form = $("cam");
+  var form = $("cam"), M = window.MARAVILHAS || [];
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -55,24 +55,40 @@
   $("tamanhos").innerHTML = C.tamanhos.map(function (t) {
     return '<label><input type="radio" name="tam" value="' + esc(t) + '"' + (t === "M" ? " checked" : "") + "><span>" + esc(t) + "</span></label>";
   }).join("");
+  /* o endereço camisetas#italia já abre no país */
+  var ini = Math.max(0, M.map(function (m) { return m.id; }).indexOf(location.hash.slice(1)));
+  $("paises-cam").innerHTML = M.map(function (m, i) {
+    return '<label><input type="radio" name="pais" value="' + i + '"' + (i === ini ? " checked" : "") + '><span><svg viewBox="0 0 200 160" aria-hidden="true"><path fill-rule="evenodd" d="' + m.d + '"/></svg>' + esc(m.pais) + "</span></label>";
+  }).join("");
   function val(n) { var e = form.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ""; }
 
-  var LOGO = "M210 0H610A265 268 0 0 1 610 536H245L560 197L610 245L424 445H600A170 177.5 0 0 0 600 90H342L302 142ZM0 536L385 152H498L135 536Z";
-  /* logo com largura w, centrado em x = 0, começando em y */
-  function logo(w, y, tinta) { return '<path transform="translate(' + (-w / 2) + " " + y + ") scale(" + w / 875 + ')" fill="' + tinta + '" d="' + LOGO + '"/>'; }
+  /* desenho do país, com largura w, centrado em x = 0 */
+  function figura(m, w, y, tinta) { return '<path transform="translate(' + (-w / 2) + " " + y + ") scale(" + w / 200 + ')" fill="' + tinta + '" fill-rule="evenodd" d="' + m.d + '"/>'; }
   /* texto com largura fixa: fica igual em qualquer aparelho */
   function texto(t, x, y, tam, tinta, larg) {
     return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Barlow, Arial, sans-serif" font-weight="500" font-size="' + tam + '" textLength="' + larg + '" fill="' + tinta + '" xml:space="preserve">' + esc(t) + "</text>";
   }
   function largura(t, tam) { return Math.round(t.length * tam * 0.6); }
   function dados(l) { return l ? coord(l) : "00.0000° N  00.0000° E"; }
+  function pais() { return val("tipo") === "p" ? M[+val("pais") || 0] : null; }
+  /* um país: desenho, coordenada e, se quiser, nome e data. g = tamanho do desenho */
+  function artePais(m, g, tinta) {
+    var y = g * 0.8, f = g / 200, s = figura(m, g, 0, tinta), x = $("extra").value.trim();
+    function linha(t, tam) { y += tam; s += texto(t, 0, y, tam, tinta, largura(t, tam)); y += 8 * f; }
+    y += 12 * f;
+    if ($("nomes").checked) linha(m.nome, 14 * f);
+    /* pequena: coordenada em duas linhas, para dar para ler e imprimir */
+    if (g < 150) coord(m).split("  ").forEach(function (t) { linha(t, 19 * f); });
+    else linha(coord(m), 13 * f);
+    if (x) linha(x, 12 * f);
+    return { s: s, h: y - 8 * f };
+  }
   function lugares(dois) { return dois ? [est.a, est.b] : [est.a]; }
 
   /* estampa do peito, e a versão ampliada das duas */
   function arte(dois, tinta) {
-    var y = 0, s = logo(44, 0, tinta), nomes = $("nomes").checked, x = $("extra").value.trim();
+    var y = 0, s = "", nomes = $("nomes").checked, x = $("extra").value.trim();
     function linha(t, tam) { y += tam; s += texto(t, 0, y, tam, tinta, largura(t, tam)); y += 7; }
-    y = 44;
     lugares(dois).forEach(function (l, i) {
       if (i) { s += '<path d="M-64 ' + (y + 11) + "H-7M7 " + (y + 5) + 'H64" stroke="' + tinta + '" stroke-width="2" fill="none"/>'; y += 22; }
       if (nomes && l && l.nome) linha(l.nome, 17);
@@ -82,14 +98,14 @@
     return { s: s, h: y - 7 };
   }
 
-  /* estampa das costas: logo na gola, coordenadas na vertical, montanha embaixo */
+  /* estampa das costas: coordenadas na vertical, montanha embaixo */
   function costas(dois, tinta) {
     var nomes = $("nomes").checked, x = $("extra").value.trim(), ini = 218, fim = 742, vao = 74;
     var ts = lugares(dois).map(function (l) { return (nomes && l && l.nome ? l.nome.toUpperCase() + "   " : "") + dados(l); });
     var n = ts.join("").length, tam = Math.min(21, (fim - ini - (ts.length - 1) * vao - 60) / (n * 0.6));
     var tot = ts.reduce(function (t, k) { return t + largura(k, tam); }, 0) + (ts.length - 1) * vao, p = (ini + fim - tot) / 2;
     var traco = function (de, ate, dx) { return '<path d="M' + dx + " " + de + "V" + ate + '" stroke="' + tinta + '" stroke-width="2.2"/>'; };
-    var s = logo(66, 150, tinta) + traco(ini - 8, p - 16, 0) + traco(p + tot + 16, fim + 8, 0);
+    var s = traco(ini - 58, p - 16, 0) + traco(p + tot + 16, fim + 8, 0);
     ts.forEach(function (t, i) {
       var w = largura(t, tam);
       s += '<g transform="translate(0 ' + (p + w / 2) + ') rotate(90)">' + texto(t, 0, tam * 0.35, tam, tinta, w) + "</g>";
@@ -104,11 +120,14 @@
   var CORPO = "M352 92C392 128 508 128 548 92C600 106 650 122 690 142C738 168 766 214 786 262L850 412C812 436 770 452 724 462L686 366C682 440 686 720 694 896C620 916 280 916 206 896C214 720 218 440 214 366L176 462C130 452 88 436 50 412L114 262C134 214 162 168 210 142C250 122 300 106 352 92Z";
 
   function desenhar() {
-    var dois = val("tipo") === "2", atras = val("pos") === "costas", cor = C.cores[+val("cor") || 0], a = arte(dois, cor.tinta), claro = cor.claro;
+    var dois = val("tipo") === "2", m = pais(), atras = val("pos") === "costas", cor = C.cores[+val("cor") || 0], a = m ? artePais(m, 270, cor.tinta) : arte(dois, cor.tinta), claro = cor.claro;
+    $("campo-pais").hidden = !m;
+    $("nome-pais").textContent = m ? m.nome : "";
+    $("campo-a").hidden = $("exato").hidden = !!m;
     $("campo-b").hidden = !dois;
     $("rot-a").textContent = dois ? "De onde você saiu" : "O seu lugar";
     $("nome-cor").textContent = cor.nome;
-    var descr = "Camiseta " + cor.nome + " com " + (est.a ? coord(est.a) : "coordenadas") + (dois && est.b ? " e " + coord(est.b) : "");
+    var descr = "Camiseta " + cor.nome + " com " + (m ? m.nome + ", " + coord(m) : est.a ? coord(est.a) : "coordenadas") + (dois && est.b ? " e " + coord(est.b) : "");
     var gola = atras ? "C400 106 500 106 548 92" : "C392 128 508 128 548 92", corpo = CORPO.replace("C392 128 508 128 548 92", gola);
     $("peca").innerHTML = '<svg viewBox="30 60 840 880" role="img" aria-label="' + esc(descr) + '"><defs>' +
       '<clipPath id="cp"><path d="' + corpo + '"/></clipPath>' +
@@ -120,19 +139,19 @@
       '<path d="M290 890C304 780 284 690 300 590M596 890C584 800 606 700 594 600M120 330C140 280 160 240 190 210M780 330C760 280 740 240 710 210" stroke="#fff" stroke-opacity="' + (claro ? 0.35 : 0.08) + '"/></g></g>' +
       '<path d="M352 92' + gola + "L566 97" + (atras ? "C510 130 390 130 334 97" : "C516 154 384 154 334 97") + 'Z" fill="' + cor.gola + '"/>' +
       '<path d="M334 97' + (atras ? "C390 130 510 130 566 97" : "C384 154 516 154 566 97") + "M214 366C208 290 210 210 224 138M686 366C692 290 690 210 676 138M56 400C94 422 134 436 180 447M844 400C806 422 766 436 720 447M207 880C280 900 620 900 693 880" + '" fill="none" stroke="#000" stroke-opacity="' + (claro ? 0.16 : 0.4) + '" stroke-width="2"/>' +
-      '<g transform="translate(450 ' + (atras ? 0 : 222) + ')">' + (atras ? costas(dois, cor.tinta) : a.s) + "</g></svg>";
-    var alt = Math.max(118, a.h + 52);
-    $("perto").innerHTML = '<svg viewBox="-190 0 380 ' + alt + '" aria-hidden="true" style="background:' + cor.pano + '"><g transform="translate(0 ' + (alt - a.h) / 2 + ')">' + a.s + "</g></svg>";
+      '<g transform="translate(' + (m && !atras ? "545 212" : "450 " + (m ? 236 : atras ? 0 : 222)) + ')">' + (m ? artePais(m, atras ? 290 : 104, cor.tinta).s : atras ? costas(dois, cor.tinta) : a.s) + "</g></svg>";
+    var alt = Math.max(118, a.h + (m ? 60 : 52));
+    $("perto").innerHTML = '<svg viewBox="' + (m ? "-300 0 600 " : "-190 0 380 ") + '' + alt + '" aria-hidden="true" style="background:' + cor.pano + '"><g transform="translate(0 ' + (alt - a.h) / 2 + ')">' + a.s + "</g></svg>";
     pedido(dois, cor);
   }
 
   function mapa(l) { return "https://www.google.com/maps?q=" + l.lat.toFixed(6) + "," + l.lng.toFixed(6); }
 
   function pedido(dois, cor) {
-    var ok = est.a && (!dois || est.b), extra = $("extra").value.trim();
-    $("preco").textContent = (dois ? C.precoDois : C.precoUm) || "Preço a definir";
+    var m = pais(), ok = m || est.a && (!dois || est.b), extra = $("extra").value.trim();
+    $("preco").textContent = (m ? C.precoPais : dois ? C.precoDois : C.precoUm) || "Preço a definir";
     var linhas = ["Oi, Derec. Quero uma camiseta das coordenadas.", ""];
-    [est.a, dois ? est.b : null].forEach(function (l) {
+    (m ? [{ nome: m.nome, onde: m.pais, lat: m.lat, lng: m.lng }] : [est.a, dois ? est.b : null]).forEach(function (l) {
       if (l) linhas.push((l.nome ? l.nome + (l.onde ? ", " + l.onde : "") + ": " : "") + coord(l), "Mapa: " + mapa(l));
     });
     linhas.push("Estampa: " + (val("pos") === "costas" ? "nas costas" : "no peito"));

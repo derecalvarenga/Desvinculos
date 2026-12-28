@@ -18,10 +18,10 @@
   <link rel="stylesheet" href="camisetas.css?v=2026-12-28-5">
 </head>
 <body class="loja">
-  <header class="loja-topo"><p class="cam-logo"><svg viewBox="0 0 875 536" aria-hidden="true"><path fill="currentColor" d="M210 0H610A265 268 0 0 1 610 536H245L560 197L610 245L424 445H600A170 177.5 0 0 0 600 90H342L302 142ZM0 536L385 152H498L135 536Z"/></svg><span>Desvínculos</span></p></header>
+  <header class="loja-topo"><p class="cam-logo"><span>Desvínculos</span></p></header>
   <main class="cam">
     <h1>Qual lugar mudou a sua vida?</h1>
-    <p class="cam-frase">Eu transformo em coordenada e coloco na camiseta. Quem olha vê números. Você sabe o que é.</p>
+    <p class="cam-frase">Um lugar, uma coordenada, uma camiseta. Quem já foi reconhece na hora.</p>
 
     <form class="cam-grade" id="cam" novalidate>
       <div class="cam-ver">
@@ -33,15 +33,21 @@
         <fieldset>
           <legend>O que você quer contar?</legend>
           <div class="escolhas">
-            <label><input type="radio" name="tipo" value="2" checked><span><b>Dois lugares</b> De onde saí, onde recomecei</span></label>
+            <label class="inteira"><input type="radio" name="tipo" value="p" checked><span><b>Um país</b> O lugar que todo mundo conhece, com a coordenada dele</span></label>
+            <label><input type="radio" name="tipo" value="2"><span><b>Dois lugares</b> De onde saí, onde recomecei</span></label>
             <label><input type="radio" name="tipo" value="1"><span><b>Um lugar</b> O que ficou marcado</span></label>
           </div>
+        </fieldset>
+
+        <fieldset id="campo-pais">
+          <legend>Qual país? <span id="nome-pais"></span></legend>
+          <div class="paises-cam" id="paises-cam"></div>
         </fieldset>
 
         <fieldset>
           <legend>Onde vai a estampa?</legend>
           <div class="escolhas">
-            <label><input type="radio" name="pos" value="costas" checked><span><b>Nas costas</b> De cima a baixo, com a montanha</span></label>
+            <label><input type="radio" name="pos" value="costas" checked><span><b>Nas costas</b> Grande</span></label>
             <label><input type="radio" name="pos" value="peito"><span><b>No peito</b> Pequena e discreta</span></label>
           </div>
         </fieldset>
@@ -59,7 +65,7 @@
           <p class="diz" id="diz-b" role="status"></p>
         </div>
 
-        <details class="exato">
+        <details class="exato" id="exato">
           <summary>Quero um ponto exato, não a cidade</summary>
           <p>Abra o Google Maps, segure o dedo no lugar e copie os números que aparecem. Depois cole no campo do lugar, no lugar da cidade. Serve para a esquina, a praia, o alto da serra.</p>
           <p>Se for a sua casa de hoje, prefira a cidade: a coordenada exata mostra onde você mora para quem ler.</p>
@@ -116,6 +122,7 @@
     </section>
   </main>
   <script src="dados.js?v=2026-12-28-5"></script>
+  <script src="maravilhas.js?v=2026-12-28-5"></script>
   <script src="cidades.js?v=2026-12-28-5"></script>
   <script src="camisetas.js?v=2026-12-28-5"></script>
 </body>
