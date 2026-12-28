@@ -19,7 +19,7 @@ window.DESVINCULOS = {
     x: "https://x.com/DerecAlvarenga"
   },
 
-  /* ---------- Contato (aparece no rodapé e na página da certidão) ---------- */
+  /* ---------- Contato (aparece no rodapé e na página dos documentos) ---------- */
   contato: "desvinculos@gmail.com",
 
   /* ---------- Newsletter ----------
@@ -35,49 +35,38 @@ window.DESVINCULOS = {
      Produto físico não entra aqui: fica guardado para a loja (desvinculos.com/loja). */
   servicos: [
     {
-      nome: "Certidão italiana apostilada",
-      frase: "Você já sabe onde está o registro da sua família. Eu solicito a certidão, providencio a apostila e envio para o Brasil.",
-      preco: "300 € em comune, 400 € em paróquia",
+      nome: "Documentos italianos",
+      frase: "Certidão de nascimento, casamento ou óbito e antecedentes criminais. Eu solicito na Itália, providencio a apostila e envio para o Brasil.",
+      preco: "Certidões a partir de 300 €",
       parceiro: "",
-      link: "certidao-italiana"
+      link: "documentos-italianos"
     }
   ],
 
-  /* ---------- Página da certidão: desvinculos.com/certidao-italiana ----------
-     Página separada: não tem menu nem link para o resto do site.
-     Enquanto for null, ela avisa que ainda não há nada à venda.
-     Quando houver produto, troque null por um bloco assim:
-     {
-       nome: "Nome do produto",
-       frase: "Uma frase dizendo para quem é e o que resolve.",
-       foto: "produto.jpg",
-       preco: "19 €",
-       texto: ["Um parágrafo.", "Outro parágrafo."],
-       inclui: ["Primeira coisa", "Segunda coisa"],
-       perguntas: [["Como eu recebo?", "Por e-mail, logo depois de pagar."]],
-       botao: "Comprar",
-       link: "https://endereco-da-plataforma-de-pagamento"
-     } */
+  /* ---------- Página dos documentos: desvinculos.com/documentos-italianos ----------
+     Página de serviço isolada, sem menu. O botão abre um e-mail já preenchido.
+     precos: pares ["documento", "valor"]. */
   produto: {
-    nome: "Certidão italiana apostilada",
-    frase: "Você já sabe onde está o registro da sua família. Eu solicito a certidão, providencio a apostila e envio para o Brasil.",
-    precos: [["Certidão de comune", "300 €"], ["Certidão de paróquia", "400 €"]],
-    notaPreco: "Valor por documento, já com a apostila e o envio para o Brasil. Só fica à parte a taxa que alguns comuni, paróquias ou cúrias cobram pela certidão.",
-    texto: ["Quem cuida do seu pedido sou eu, Derec Alvarenga. Atendo todos os comuni da Itália.", "Importante: eu não faço pesquisa. Você precisa saber em qual comune ou paróquia o documento está. Se ainda não sabe, o primeiro passo é uma pesquisa genealógica, com outro profissional."],
-    incluiTitulo: "O que eu faço",
-    inclui: ["Solicito a certidão no comune ou na paróquia", "Providencio a apostila, já incluída no valor", "Envio para o seu endereço no Brasil, também incluído"],
-    passos: ["Você me manda os dados do registro por e-mail.", "Eu consulto o comune ou a paróquia para confirmar valores e taxas adicionais.", "Eu te passo o total e o prazo estimado.", "Só depois disso a gente fecha o contrato e eu começo."],
-    precisa: ["Comune ou paróquia onde está o registro", "Tipo de documento: nascimento, batismo, casamento ou óbito", "Nome completo da pessoa, como está no registro", "Data ou ano do registro", "Nomes dos pais, se você souber"],
+    nome: "Documentos italianos",
+    frase: "Certidão de nascimento, casamento ou óbito e antecedentes criminais. Eu solicito na Itália, providencio a apostila e envio para o Brasil.",
+    precos: [["Certidão de comune", "300 €"], ["Certidão de paróquia", "400 €"], ["Antecedentes criminais", "Sob consulta"]],
+    notaPreco: "O valor da certidão é por documento, já com a apostila e o envio para o Brasil. Só fica à parte a taxa que alguns comuni, paróquias ou cúrias cobram.",
+    texto: ["Quem cuida do seu pedido sou eu, Derec Alvarenga. Atendo todos os comuni da Itália.", "Importante: eu não faço pesquisa. Para as certidões, você precisa saber em qual comune ou paróquia o registro está. Se ainda não sabe, o primeiro passo é uma pesquisa genealógica, com outro profissional."],
+    incluiTitulo: "O que eu solicito",
+    inclui: ["Certidão de nascimento", "Certidão de casamento", "Certidão de óbito", "Registros de paróquia, como o batismo", "Certificado de antecedentes criminais da Itália (casellario giudiziale)"],
+    passos: ["Você me diz por e-mail qual documento precisa.", "Eu consulto o órgão responsável para confirmar valores e taxas adicionais.", "Eu te passo o total e o prazo estimado.", "Só depois disso a gente fecha o contrato e eu começo."],
+    precisa: ["Qual documento você quer", "Para certidão: o comune ou a paróquia, o nome completo no registro, a data ou o ano e, se souber, o nome dos pais", "Para antecedentes criminais: o seu nome completo e a data e o lugar em que você nasceu"],
     perguntasTitulo: "Antes de pedir",
     perguntas: [
+      ["Posso pedir os antecedentes criminais de outra pessoa?", "Não. Quem pede é a própria pessoa. Para eu solicitar em seu nome, você assina uma autorização e manda cópia de um documento de identidade. Eu explico como, depois que a gente fechar."],
       ["Por que pode ter taxa a mais?", "Alguns comuni cobram pela certidão, outros não. Desde 2025, a lei italiana permite cobrar até 300 € por certidão com mais de cem anos de outra pessoa. Documentos de paróquia costumam precisar do reconhecimento da cúria, que também pode ter taxa."],
-      ["Quanto tempo demora?", "Depende do comune ou da paróquia, da apostila e do correio. Eu passo uma estimativa antes de fechar."],
+      ["Quanto tempo demora?", "Depende do órgão, da apostila e do correio. Eu passo uma estimativa antes de fechar."],
       ["Você diz se eu tenho direito à cidadania?", "Não. Isso é com um advogado. Eu cuido só do documento."]
     ],
     botao: "Pedir uma consulta",
     pedido: {
-      assunto: "Certidão italiana",
-      mensagem: ["Oi, Derec. Quero solicitar uma certidão italiana.", "", "Comune ou paróquia:", "Tipo de documento:", "Nome completo no registro:", "Data ou ano:", "Nomes dos pais (se souber):", ""]
+      assunto: "Documento italiano",
+      mensagem: ["Oi, Derec. Quero solicitar um documento italiano.", "", "Qual documento (nascimento, casamento, óbito, batismo ou antecedentes criminais):", "", "Se for certidão:", "Comune ou paróquia:", "Nome completo no registro:", "Data ou ano:", "Nomes dos pais (se souber):", "", "Se for antecedentes criminais:", "Seu nome completo:", "Data e lugar de nascimento:", ""]
     },
     notaFinal: "Uso os seus dados só para fazer o pedido. Não mande cópia de documento pessoal nem dados de cartão no primeiro e-mail."
   },
@@ -139,10 +128,10 @@ window.DESVINCULOS = {
   avisos: {
     italia: {
       tag: "itália",
-      titulo: "Precisa de uma certidão italiana?",
-      texto: "Se você já sabe em que comune ou paróquia está o registro da sua família, eu solicito a certidão, faço a apostila e envio para o Brasil.",
+      titulo: "Precisa de um documento italiano?",
+      texto: "Certidão de nascimento, casamento ou óbito e antecedentes criminais: eu solicito na Itália, providencio a apostila e envio para o Brasil.",
       botao: "Ver como funciona",
-      link: "certidao-italiana"
+      link: "documentos-italianos"
     }
   },
 
