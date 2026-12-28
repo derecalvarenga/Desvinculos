@@ -566,3 +566,7 @@ p { margin: 0 0 1.1em; }
 .guia .fontes a { overflow-wrap: anywhere; }
 .outros-guias { margin-top: 3.5rem; }
 .outros-guias h2 { font-size: 1.6rem; }
+
+.guia-foto { margin: 1.6rem 0; }
+.guia-foto img { width: 100%; height: auto; }
+.guia-foto figcaption { margin-top: 0.45rem; font-size: 0.92rem; line-height: 1.4; color: var(--tinta-suave); }
