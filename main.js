@@ -281,12 +281,17 @@
   }
 
   function montarServicos() {
-    var el = document.getElementById("lista-servicos");
-    if (el) el.innerHTML = '<ul class="guias">' + (D.servicos || []).map(function (s) {
-      return '<li><a href="' + esc(s.link) + '"><strong>' + esc(s.nome) + "</strong><span>" + esc(s.frase) + "</span>" +
-        (s.preco ? "<span><b>" + esc(s.preco) + "</b></span>" : "") +
-        (s.parceiro ? '<span class="guia-data">Serviço de parceiro: ' + esc(s.parceiro) + "</span>" : "") + "</a></li>";
-    }).join("") + "</ul>";
+    var el = document.getElementById("lista-servicos"), grupos = [];
+    if (!el) return;
+    (D.servicos || []).forEach(function (s) { if (grupos.indexOf(s.grupo || "") < 0) grupos.push(s.grupo || ""); });
+    el.innerHTML = grupos.map(function (g) {
+      return '<section class="tema"' + (g ? ' id="' + esc(g.toLowerCase().replace(/\s+/g, "-")) + '"' : "") + ">" + (g ? "<h2>" + esc(g) + "</h2>" : "") + '<ul class="guias">' +
+        D.servicos.filter(function (s) { return (s.grupo || "") === g; }).map(function (s) {
+          return '<li><a href="' + esc(s.link) + '"><strong>' + esc(s.nome) + "</strong><span>" + esc(s.frase) + "</span>" +
+            (s.preco ? "<span><b>" + esc(s.preco) + "</b></span>" : "") +
+            (s.parceiro ? '<span class="guia-data">Serviço de parceiro: ' + esc(s.parceiro) + "</span>" : "") + "</a></li>";
+        }).join("") + "</ul></section>";
+    }).join("");
   }
 
   function montarGuias() {
