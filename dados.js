@@ -107,7 +107,16 @@ window.DESVINCULOS = {
        resumo: "Uma frase dizendo o que a pessoa encontra.",
        arquivo: "portugal-nome-do-guia.html"
      } */
-  guias: [],
+  guias: [
+    {
+      pais: "portugal",
+      tema: "documentos",
+      data: "2026-12-28",
+      titulo: "Morar em Portugal: o que mudou desde que eu cheguei",
+      resumo: "O visto agora vem antes da viagem. O que eu vivi, como está a regra e por onde começar.",
+      arquivo: "portugal-o-que-mudou.html"
+    }
+  ],
 
   /* ---------- Desvios ----------
      tipo: "frase" | "nota" | "foto" | "audio"
