@@ -113,6 +113,8 @@
     ["desvios", "desvios.html", "Desvios"],
     ["quem-sou", "quem-sou.html", "Quem sou"]
   ];
+  /* "Morar em" entra no menu quando existir o primeiro guia */
+  if ((D.guias || []).length) PAGINAS.splice(2, 0, ["morar-em", "morar-em.html", "Morar em"]);
 
   function montarTopo() {
     var el = document.getElementById("topo");
@@ -251,6 +253,48 @@
     desenhar();
   }
 
+  /* ---------- Morar em...: guias por país ---------- */
+  function guiasDe(pais) {
+    return (D.guias || []).filter(function (g) { return !pais || g.pais === pais; })
+      .sort(function (a, b) { return String(b.data).localeCompare(String(a.data)); });
+  }
+  function listaGuias(guias) {
+    return '<ul class="guias">' + guias.map(function (g) {
+      return '<li><a href="' + esc(g.arquivo) + '"><strong>' + esc(g.titulo) + "</strong><span>" + esc(g.resumo) + '</span><span class="guia-data">' + esc(fmtData(g.data)) + "</span></a></li>";
+    }).join("") + "</ul>";
+  }
+
+  function montarGuias() {
+    /* morar-em.html: a lista de países */
+    var paises = document.getElementById("lista-paises");
+    if (paises) paises.innerHTML = '<ul class="paises">' + (D.paises || []).map(function (p) {
+      var n = guiasDe(p.id).length;
+      return '<li><a href="' + esc(p.arquivo) + '"><strong>' + esc(p.nome) + "</strong><span>" + (n ? n + (n === 1 ? " guia" : " guias") : "Ainda sem guias") + "</span></a></li>";
+    }).join("") + "</ul>";
+
+    /* página do país: guias separados por tema */
+    var doPais = document.getElementById("guias-pais");
+    if (doPais) {
+      var guias = guiasDe(doPais.getAttribute("data-pais"));
+      doPais.innerHTML = !guias.length ? "<p>Ainda não escrevi nada aqui.</p>" : (D.temas || []).map(function (t) {
+        var v = guias.filter(function (g) { return g.tema === t.id; });
+        return v.length ? '<section class="tema" id="' + esc(t.id) + '"><h2>' + esc(t.nome) + "</h2>" + listaGuias(v) + "</section>" : "";
+      }).join("");
+    }
+
+    /* fim de um guia: outros guias do mesmo país */
+    var outros = document.getElementById("outros-guias");
+    if (outros) {
+      var atual = location.pathname.split("/").pop().replace(/\.html$/, "");
+      var mais = guiasDe(outros.getAttribute("data-pais")).filter(function (g) { return g.arquivo.replace(/\.html$/, "") !== atual; }).slice(0, 3);
+      if (mais.length) { outros.hidden = false; outros.insertAdjacentHTML("beforeend", listaGuias(mais)); }
+    }
+
+    /* página inicial: os guias mais recentes */
+    var inicio = document.getElementById("inicio-guias"), recentes = guiasDe().slice(0, 3);
+    if (inicio && recentes.length) { inicio.hidden = false; document.getElementById("ultimos-guias").innerHTML = listaGuias(recentes); }
+  }
+
   /* ---------- Desvios ---------- */
   function cartaoDesvio(d) {
     var ex = d.exemplo ? '<span class="etiqueta exemplo">exemplo</span> ' : "";
@@ -325,6 +369,7 @@
   montarInicio();
   preencherEstatisticas();
   montarDiario();
+  montarGuias();
   montarDesvios();
   ligarFotos();
   /* o diário é montado aqui; só agora dá para ir até a entrada do link */

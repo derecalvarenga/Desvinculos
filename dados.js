@@ -81,6 +81,34 @@ window.DESVINCULOS = {
     }
   ],
 
+  /* ---------- Morar em...: guias por país ----------
+     Cada país tem a sua página. Dentro dela, os guias se separam sozinhos
+     por tema; tema sem guia não aparece.
+     País novo: copie portugal.html, mude os textos e acrescente uma linha aqui. */
+  paises: [
+    { id: "portugal", nome: "Portugal", arquivo: "portugal.html" },
+    { id: "italia", nome: "Itália", arquivo: "italia.html" }
+  ],
+  temas: [
+    { id: "documentos", nome: "Documentos e legalização" },
+    { id: "trabalhar", nome: "Trabalhar" },
+    { id: "estudar", nome: "Estudar" },
+    { id: "custo", nome: "Custo de vida" },
+    { id: "dia-a-dia", nome: "Dia a dia" }
+  ],
+
+  /* Cada guia é um arquivo próprio (copie _modelo-guia.html). Depois acrescente
+     um bloco aqui. "Morar em" só aparece no menu quando houver o primeiro guia.
+     {
+       pais: "portugal",            um id da lista de países
+       tema: "documentos",          um id da lista de temas
+       data: "2026-12-28",          dia da publicação
+       titulo: "Título do guia",
+       resumo: "Uma frase dizendo o que a pessoa encontra.",
+       arquivo: "portugal-nome-do-guia.html"
+     } */
+  guias: [],
+
   /* ---------- Desvios ----------
      tipo: "frase" | "nota" | "foto" | "audio"
      foto  -> src: "arquivo.jpg", legenda

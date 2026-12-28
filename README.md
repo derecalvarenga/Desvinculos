@@ -12,6 +12,9 @@ Quase tudo está em **`dados.js`**: lugares do mapa, diário, desvios e links da
 - **Áudios:** coloque o arquivo nesta pasta e use `src: "arquivo.mp3"`.
 - **Vídeos:** cole o link do YouTube em `video:`.
 
+- **Guias (Morar em...):** copie `_modelo-guia.html` com um nome novo (ex.: `portugal-custo-de-vida.html`), troque o que está em MAIÚSCULAS, acrescente um bloco em `guias` no `dados.js` e uma linha no `sitemap.xml`. No primeiro guia de um país, coloque também `morar-em.html` e a página do país no `sitemap.xml`. O guia aparece sozinho na página do país e na inicial.
+- **"Morar em" no menu:** só aparece quando existe pelo menos um guia.
+
 O site muda no ar um ou dois minutos depois que as alterações chegam à branch `main` no GitHub.
 
 ## Arquivos
@@ -21,6 +24,10 @@ index.html        página inicial
 jornada.html      mapa interativo e contador de distância
 diario.html       diário
 desvios.html      fotos, frases, áudios e notas
+morar-em.html     lista de países
+portugal.html     guias de Portugal, separados por tema
+italia.html       guias da Itália, separados por tema
+_modelo-guia.html modelo para criar um guia (não vai para o ar)
 quem-sou.html     Derec Alvarenga
 privacidade.html  aviso de privacidade (mudou de serviço? atualize aqui)
 obrigado.html     confirmação da newsletter (Brevo)

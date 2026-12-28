@@ -539,3 +539,30 @@ p { margin: 0 0 1.1em; }
 .rodape-links { margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; font-size: 0.95rem; }
 .texto-corrido { max-width: 680px; }
 .texto-corrido h2 { font-size: 1.6rem; margin: 2.2rem 0 0.6rem; }
+
+/* ---------- Morar em...: guias por país ---------- */
+.guias, .paises { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta); }
+.guias a, .paises a { display: block; padding: 1.1rem 0; border-bottom: 1px dashed var(--linha); color: var(--tinta); text-decoration: none; }
+.guias strong { display: block; font-size: 1.45rem; line-height: 1.2; margin-bottom: 0.35rem; }
+.guias span { display: block; max-width: 62ch; }
+.guias .guia-data { margin-top: 0.3rem; font-size: 0.95rem; color: var(--tinta-suave); }
+.paises a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1.5rem; }
+.paises strong { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; color: var(--verde); }
+.guias a:hover strong, .paises a:hover strong { color: var(--ferrugem-escuro); text-decoration: underline; }
+.tema { margin-top: 3rem; }
+.tema:first-child { margin-top: 0; }
+.tema h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin-bottom: 0.9rem; }
+
+.guia-topo h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1; max-width: 18ch; }
+.guia-info { margin: 1.2rem 0 0; color: var(--tinta-suave); font-size: 1rem; }
+.guia h2 { margin-top: 2.8rem; }
+.guia > h2:first-child { margin-top: 0; }
+.guia h3 { margin: 1.8rem 0 0.4rem; }
+.guia li { margin-bottom: 0.7rem; }
+.guia .vivi { background: var(--papel-2); border: 2px solid var(--verde); padding: 1.6rem 1.5rem 0.6rem; box-shadow: var(--sombra); }
+.guia .vivi h2 { margin-top: 0; }
+.guia .fontes { margin-top: 3rem; padding-top: 1.4rem; border-top: 2px dashed var(--linha); font-size: 1rem; }
+.guia .fontes h2 { margin-top: 0; font-size: 1.3rem; }
+.guia .fontes a { overflow-wrap: anywhere; }
+.outros-guias { margin-top: 3.5rem; }
+.outros-guias h2 { font-size: 1.6rem; }
