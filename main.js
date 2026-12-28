@@ -284,7 +284,8 @@
       return '<section class="tema"' + (g ? ' id="' + esc(g.toLowerCase().replace(/\s+/g, "-")) + '"' : "") + ">" + (g ? "<h2>" + esc(g) + "</h2>" : "") + '<ul class="guias">' +
         D.servicos.filter(function (s) { return (s.grupo || "") === g; }).map(function (s) {
           return '<li><a href="' + esc(s.link) + '"><strong>' + esc(s.nome) + "</strong><span>" + esc(s.frase) + "</span>" +
-            (s.preco ? "<span><b>" + esc(s.preco) + "</b></span>" : "") +
+            [].concat(s.preco || []).map(function (p) { return "<span><b>" + esc(p) + "</b></span>"; }).join("") +
+            (s.nota ? "<span>" + esc(s.nota) + "</span>" : "") +
             (s.parceiro ? '<span class="guia-data">Serviço de parceiro: ' + esc(s.parceiro) + "</span>" : "") + "</a></li>";
         }).join("") + "</ul></section>";
     }).join("");
