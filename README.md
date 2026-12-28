@@ -13,10 +13,10 @@ Quase tudo está em **`dados.js`**: lugares do mapa, diário, desvios e links da
 - **Vídeos:** cole o link do YouTube em `video:`.
 
 - **Guias (Morar em...):** copie `_modelo-guia.html` com um nome novo (ex.: `portugal-custo-de-vida.html`), troque o que está em MAIÚSCULAS, acrescente um bloco em `guias` no `dados.js` e uma linha no `sitemap.xml`. No primeiro guia de um país, coloque também `morar-em.html` e a página do país no `sitemap.xml`. O guia aparece sozinho na página do país e na inicial.
-- **Aviso da certidão:** o bloco `avisos` no `dados.js` coloca um convite para a certidão em todas as páginas da Itália. No diário, basta usar a tag `itália`.
+- **Aviso dos documentos:** o bloco `avisos` no `dados.js` coloca um convite para os documentos italianos em todas as páginas da Itália. No diário, basta usar a tag `itália`.
 - **"Morar em" no menu:** só aparece quando existe pelo menos um guia.
 
-- **Versão dos arquivos:** as páginas chamam `dados.js`, `main.js` e `style.css` com um número no fim (`?v=2026-12-28-6`). A cada publicação, troque esse número em todas as páginas; é isso que faz o celular buscar a versão nova. De uma vez só: `sed -i -E 's/\?v=[^"]*"/?v=NOVA-VERSAO"/g' *.html` (no Mac, `sed -i '' -E ...`).
+- **Versão dos arquivos:** as páginas chamam `dados.js`, `main.js` e `style.css` com um número no fim (`?v=2026-12-28-7`). A cada publicação, troque esse número em todas as páginas; é isso que faz o celular buscar a versão nova. De uma vez só: `sed -i -E 's/\?v=[^"]*"/?v=NOVA-VERSAO"/g' *.html` (no Mac, `sed -i '' -E ...`).
 
 O site muda no ar um ou dois minutos depois que as alterações chegam à branch `main` no GitHub.
 
@@ -43,8 +43,9 @@ barlow.woff2      letra da estampa (Barlow, SIL Open Font License 1.1, github.co
 maravilhas.js     um desenho por país para as camisetas; "aberta: true" em dados.js liga o convite
 loja.*            página de venda isolada (desvinculos.com/loja), sem menu; o produto fica em dados.js
 servicos.html     lista de serviços, seus ou de parceiros (bloco "servicos" no dados.js)
-certidao-italiana.html  página da certidão, isolada e sem menu; o texto fica em "produto", no dados.js
-loja.html         guardada para produtos físicos; por enquanto leva para a certidão
+documentos-italianos.html  página dos documentos, isolada e sem menu; o texto fica em "produto", no dados.js
+certidao-italiana.html  endereço antigo, só redireciona
+loja.html         guardada para produtos físicos; por enquanto leva para os documentos italianos
 loja.css, loja.js  visual e montagem das páginas de venda
 404.html          página que aparece quando o link não existe
 leaflet.*         biblioteca do mapa (não editar)
