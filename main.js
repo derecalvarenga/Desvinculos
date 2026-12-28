@@ -266,8 +266,8 @@
 
   /* aviso de um serviço ligado ao país (veja "avisos" em dados.js) */
   function avisoCamiseta(pais) {
-    var c = D.camisetas, p = (D.paises || []).filter(function (x) { return x.id === pais; })[0];
-    return c && c.aberta && p && (c.paises || []).indexOf(pais) >= 0 ? '<aside class="servico"><h2>Camiseta ' + esc(p.nome) + '</h2><p>O lugar que todo mundo reconhece, com a coordenada exata dele.</p><p><a class="botao" href="camisetas#' + esc(pais) + '">Ver a camiseta</a></p></aside>' : "";
+    var c = D.camisetas, de = c && c.aberta && (c.paises || {})[pais];
+    return de ? '<aside class="servico"><h2>A camiseta ' + esc(de) + '</h2><p>O cartão-postal do país, com a coordenada exata dele.</p><p><a class="botao" href="camisetas#' + esc(pais) + '">Ver a camiseta</a></p></aside>' : "";
   }
   function avisoDe(pais) {
     var a = (D.avisos || {})[pais];

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Camiseta das coordenadas · Desvínculos</title>
-  <meta name="description" content="Uma camiseta com as coordenadas do lugar que mudou a sua vida.">
+  <title>Camisetas · Desvínculos</title>
+  <meta name="description" content="Uma camiseta por país: o cartão-postal e a coordenada dele.">
   <!-- Fora do Google até abrir as vendas: apague a linha abaixo no dia. -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#263B32">
@@ -19,111 +19,9 @@
 </head>
 <body class="loja">
   <header class="loja-topo"><p class="cam-logo"><span>Desvínculos</span></p></header>
-  <main class="cam">
-    <h1>Qual lugar mudou a sua vida?</h1>
-    <p class="cam-frase">Um lugar, uma coordenada, uma camiseta. Quem já foi reconhece na hora.</p>
-
-    <form class="cam-grade" id="cam" novalidate>
-      <div class="cam-ver">
-        <div id="peca"></div>
-        <div class="perto" id="perto"></div>
-      </div>
-
-      <div class="cam-opcoes">
-        <fieldset>
-          <legend>O que você quer contar?</legend>
-          <div class="escolhas">
-            <label class="inteira"><input type="radio" name="tipo" value="p" checked><span><b>Um país</b> O lugar que todo mundo conhece, com a coordenada dele</span></label>
-            <label><input type="radio" name="tipo" value="2"><span><b>Dois lugares</b> De onde saí, onde recomecei</span></label>
-            <label><input type="radio" name="tipo" value="1"><span><b>Um lugar</b> O que ficou marcado</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset id="campo-pais">
-          <legend>Qual país? <span id="nome-pais"></span></legend>
-          <div class="paises-cam" id="paises-cam"></div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Onde vai a estampa?</legend>
-          <div class="escolhas">
-            <label><input type="radio" name="pos" value="costas" checked><span><b>Nas costas</b> Grande</span></label>
-            <label><input type="radio" name="pos" value="peito"><span><b>No peito</b> Pequena e discreta</span></label>
-          </div>
-        </fieldset>
-
-        <div class="lugar" id="campo-a">
-          <label for="lugar-a" id="rot-a">De onde você saiu</label>
-          <input type="text" id="lugar-a" autocomplete="off" aria-describedby="diz-a">
-          <div class="sugestoes" id="sug-a"></div>
-          <p class="diz" id="diz-a" role="status"></p>
-        </div>
-        <div class="lugar" id="campo-b">
-          <label for="lugar-b">Onde você recomeçou</label>
-          <input type="text" id="lugar-b" autocomplete="off" aria-describedby="diz-b">
-          <div class="sugestoes" id="sug-b"></div>
-          <p class="diz" id="diz-b" role="status"></p>
-        </div>
-
-        <details class="exato" id="exato">
-          <summary>Quero um ponto exato, não a cidade</summary>
-          <p>Abra o Google Maps, segure o dedo no lugar e copie os números que aparecem. Depois cole no campo do lugar, no lugar da cidade. Serve para a esquina, a praia, o alto da serra.</p>
-          <p>Se for a sua casa de hoje, prefira a cidade: a coordenada exata mostra onde você mora para quem ler.</p>
-        </details>
-
-        <div class="lugar">
-          <label class="liga"><input type="checkbox" id="nomes"><span>Mostrar o nome do lugar</span></label>
-        </div>
-        <div class="lugar">
-          <label for="extra">Data ou palavra embaixo, se quiser</label>
-          <input type="text" id="extra" maxlength="22" autocomplete="off" placeholder="12.02.2022">
-        </div>
-
-        <fieldset>
-          <legend>Cor: <span id="nome-cor"></span></legend>
-          <div class="cores" id="cores"></div>
-        </fieldset>
-        <fieldset>
-          <legend>Tamanho</legend>
-          <div class="tamanhos" id="tamanhos"></div>
-        </fieldset>
-
-        <div class="compra"><span class="preco" id="preco"></span><a class="botao" id="pedir" href="#">Quero essa</a></div>
-        <p class="nota-preco" id="aviso" role="status"></p>
-      </div>
-    </form>
-
-    <section class="motivos">
-      <h2>Não precisa ser data especial</h2>
-      <ul>
-        <li>A cidade que você deixou e a que te recebeu</li>
-        <li>A rua da sua infância</li>
-        <li>Onde vocês se conheceram</li>
-        <li>Onde seu filho nasceu</li>
-        <li>O último encontro antes de um amigo ir embora</li>
-        <li>O fim da viagem que você achou que não ia terminar</li>
-      </ul>
-    </section>
-
-    <section class="motivos" id="colecao" hidden>
-      <h2>O resto da coleção</h2>
-      <p class="colecao-nota">Imagens de conceito. Estes modelos ainda não estão à venda.</p>
-      <div class="colecao" id="modelos"></div>
-    </section>
-
-    <section class="loja-texto">
-      <h2>Como funciona</h2>
-      <ol>
-        <li>Você escolhe o lugar e confere no mapa.</li>
-        <li>Eu te mando a arte final para aprovar.</li>
-        <li>Só depois do seu sim a camiseta é feita, uma por vez.</li>
-      </ol>
-      <p class="nota-preco">Cidades e coordenadas: <a href="https://www.geonames.org">GeoNames</a>, licença CC BY 4.0.</p>
-    </section>
-  </main>
+  <main class="cam" id="cam"><noscript><p>Ative o JavaScript para ver esta página.</p></noscript></main>
   <script src="dados.js?v=2026-12-28-5"></script>
   <script src="maravilhas.js?v=2026-12-28-5"></script>
-  <script src="cidades.js?v=2026-12-28-5"></script>
   <script src="camisetas.js?v=2026-12-28-5"></script>
 </body>
 </html>

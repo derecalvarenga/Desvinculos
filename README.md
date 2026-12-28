@@ -38,10 +38,9 @@ style.css         identidade visual (cores no topo do arquivo)
 dados.js          TODO o conteúdo
 main.js           topo, rodapé, contadores, diário, desvios
 mapa.js           mapa
-camisetas.*       camiseta das coordenadas (desvinculos.com/camisetas); preços, cores e tamanhos em dados.js
+camisetas.*       camisetas por país (desvinculos.com/camisetas); preço, cores e tamanhos em dados.js
 barlow.woff2      letra da estampa (Barlow, SIL Open Font License 1.1, github.com/jpt/barlow)
 maravilhas.js     um desenho por país para as camisetas; "aberta: true" em dados.js liga o convite
-cidades.js        cidades e coordenadas usadas na página das camisetas (GeoNames, CC BY 4.0)
 loja.*            página de venda isolada (desvinculos.com/loja), sem menu; o produto fica em dados.js
 404.html          página que aparece quando o link não existe
 leaflet.*         biblioteca do mapa (não editar)

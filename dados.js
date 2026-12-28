@@ -68,17 +68,16 @@ window.DESVINCULOS = {
     notaFinal: "Uso os seus dados só para fazer o pedido. Não mande cópia de documento pessoal nem dados de cartão no primeiro e-mail."
   },
 
-  /* ---------- Camiseta das coordenadas (camisetas.html) ----------
-     Página pronta, mas ainda sem link no site e fora do Google.
-     Para abrir: preencha os preços e confira cores e tamanhos com a fábrica.
-     claro: true quando o tecido é claro. tinta: cor da estampa. */
+  /* ---------- Camisetas por país (camisetas.html) ----------
+     Uma estampa fixa por país, com a coordenada do lugar (maravilhas.js).
+     desvinculos.com/camisetas mostra todos; camisetas#italia abre direto na da Itália.
+     aberta: com true, o convite aparece sozinho nas páginas e guias de cada país.
+     Cores, modelos e tamanhos: só o que a fábrica tiver. claro: tecido claro. */
   camisetas: {
-    aberta: false,   /* true: o convite da camiseta aparece sozinho em cada país que tem desenho em maravilhas.js */
-    paises: ["brasil", "portugal", "italia", "franca", "grecia", "egito"],
-    precoPais: "",
-    precoUm: "",
-    precoDois: "",
-    exemplo: [["São Paulo", "SP"], ["Porto", "Portugal"]],
+    aberta: false,
+    preco: "",
+    paises: { brasil: "do Brasil", portugal: "de Portugal", italia: "da Itália", franca: "da França", grecia: "da Grécia", egito: "do Egito" },
+    modelos: ["Masculina", "Feminina"],
     tamanhos: ["P", "M", "G", "GG", "XGG"],
     cores: [
       { nome: "verde", pano: "#333A2B", gola: "#292F22", tinta: "#DCC9AC" },
