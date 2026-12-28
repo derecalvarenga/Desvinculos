@@ -35,3 +35,7 @@
 .precos li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px dashed var(--linha); }
 .precos strong { font-size: 2.1rem; font-weight: 900; line-height: 1; color: var(--verde); white-space: nowrap; }
 .nota-preco { margin: 1rem 0 0; max-width: 60ch; font-size: 1rem; color: var(--tinta-suave); }
+
+/* valor em texto ("Sob consulta") desce de linha em tela estreita */
+.precos li { flex-wrap: wrap; }
+@media (max-width: 420px) { .precos strong { font-size: 1.6rem; } }
