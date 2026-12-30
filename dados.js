@@ -158,6 +158,14 @@ window.DESVINCULOS = {
       titulo: "Morar em Portugal: o que mudou desde que eu cheguei",
       resumo: "O visto agora vem antes da viagem. O que eu vivi, como está a regra e por onde começar.",
       arquivo: "portugal-o-que-mudou.html"
+    },
+    {
+      pais: "italia",
+      tema: "documentos",
+      data: "2026-12-30",
+      titulo: "Morar na Itália: o que eu descobri antes de ir",
+      resumo: "A cidadania mudou e ficou mais difícil. O que a regra diz hoje, o que anima, o que não anima e por onde começar.",
+      arquivo: "italia-antes-de-ir.html"
     }
   ],
 
